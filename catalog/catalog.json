@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "tkieron/EduHub",
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-11-29",
   "apps": [
     {
       "id": "okiem-badacza",
@@ -86,6 +86,18 @@
       "html": "catalog/apps/praca-klasowa-rozdzial-2/1.1.0/index.html",
       "sizeBytes": 135963,
       "sha256": "1b3a74b85a770516a004d225616180fde2594bb929cdd7f8518ca382a6aa2ab6"
+    },
+    {
+      "id": "klasowka-w-swiecie-liczb",
+      "name": "W świecie liczb · Klasówka z matematyki",
+      "version": "1.0.0",
+      "grade": "4",
+      "subject": "Matematyka",
+      "icon": "🚂",
+      "description": "Próbna klasówka z działu II, trening dziewięciu tematów i dogrywka. Dodatkowe wyzwania to zagadka z zegarem i rodzinna wycieczka.",
+      "html": "catalog/apps/klasowka-w-swiecie-liczb/1.0.0/index.html",
+      "sha256": "14b1d05ca4816c89228b300c5028c5d84e5bb6a2f8204499c81c8e6da7073a5c",
+      "sizeBytes": 58563
     }
   ]
 }
