@@ -45,7 +45,40 @@
     node.append(navButton(gradeLabel(selectedGrade),()=>{selectedSubject=null;renderLibrary();},selectedSubject===null));
     if(selectedSubject!==null){node.append(el('span','crumb-divider','›'));node.append(navButton(selectedSubject,()=>{},true));}
   }
-  function renderLibrary(){if(showCatalogView){renderCatalog();return;}const wrap=$('appGrid');wrap.replaceChildren();$('appCount').textContent=currentApps.length?currentApps.length+' aplikacji przechowywanych lokalnie.':'Pliki pozostają na tym urządzeniu.';
+  function renderResumeLesson(){
+    const area=$('resumeLesson');
+    if(!area)return;
+    area.replaceChildren();
+    area.hidden=true;
+    const nav=window.navigation;
+    const forward=nav?.currentEntry ? nav.entries()[nav.currentEntry.index+1] : null;
+    for(const app of currentApps){
+      const supported=app.html.includes('<meta name="eduhub:resume" content="1">');
+      let record;
+      try{record=JSON.parse(localStorage.getItem('eduhub:resume:'+app.id));}catch{}
+      const canResume=supported && record?.schema===1 && record.screen==='play' &&
+        Array.isArray(record.game?.qs) && Number.isInteger(record.game.index) &&
+        record.game.index>=0 && record.game.index<record.game.qs.length;
+      // The old maths lesson had no durable state. Traversing the existing
+      // entry gives the PWA a chance to reuse its still-live document.
+      const canRevisit=!record && app.catalogId==='klasowka-w-swiecie-liczb' && forward?.url===appUrl(app.id);
+      if(!canResume && !canRevisit)continue;
+      const label=canResume?'Przywróć lekcję':'Wróć do poprzednio otwartej lekcji';
+      const button=el('button','btn btn-primary',label);
+      button.type='button';
+      button.onclick=()=>{
+        if(canResume){launchApp(app.id,true);return;}
+        nav.traverseTo(forward.key).finished.catch(()=>{toast('Poprzednia strona nie jest już dostępna.');renderResumeLesson();});
+      };
+      const info=canResume?'Zadanie '+(record.game.index+1)+' z '+record.game.qs.length:
+        'Możesz wrócić do rundy, jeśli Android zachował poprzedni ekran.';
+      const row=el('div','card-actions');
+      row.append(button,el('span','app-meta',app.name+' · '+info));
+      area.append(row);
+      area.hidden=false;
+    }
+  }
+  function renderLibrary(){renderResumeLesson();if(showCatalogView){renderCatalog();return;}const wrap=$('appGrid');wrap.replaceChildren();$('appCount').textContent=currentApps.length?currentApps.length+' aplikacji przechowywanych lokalnie.':'Pliki pozostają na tym urządzeniu.';
     if(!currentApps.length){$('viewHeading').textContent='Moje aplikacje';$('breadcrumbs').hidden=true;const empty=el('div','empty');empty.append(el('div','empty-icon','📚'),el('h3','','Twoja biblioteka czeka'),el('p','','Dodaj szkolną aplikację HTML. Przypiszemy ją do klasy i przedmiotu.'));const b=el('button','btn btn-primary','Wybierz plik HTML');b.onclick=chooseFile;empty.append(b);wrap.append(empty);return;}
     const grades=activeGrades();if(selectedGrade!==null&&!grades.includes(selectedGrade)){selectedGrade=null;selectedSubject=null;}
     if(selectedGrade===null&&grades.length===1)selectedGrade=grades[0];
@@ -116,7 +149,7 @@
   }catch(e){toast('Błąd importu: '+e.message);}}
   function chooseReplacement(app){const input=document.createElement('input');input.type='file';input.accept='.html,.htm,text/html';input.onchange=()=>{if(input.files?.[0])importHtml(input.files[0],app);};input.click();}
   function editMetadata(app){metadataEditor(normalizedApp(app),'Edytuj informacje o aplikacji',async m=>{await saveApp({...app,...m,updatedAt:Date.now()});selectedGrade=m.grade;selectedSubject=m.subject;toast('Zapisano kategorię i nazwę.');});}
-  function launchApp(id){if(!navigator.serviceWorker.controller){toast('Odśwież EduHub, by uruchomić obsługę plików.');return;}location.assign(appUrl(id));}
+  function launchApp(id,resume=false){if(!navigator.serviceWorker.controller){toast('Odśwież EduHub, by uruchomić obsługę plików.');return;}location.assign(appUrl(id)+(resume?'#przywroc-lekcje':''));}
   function showDialog(title,body){$('dialogTitle').textContent=title;$('dialogBody').replaceChildren();$('dialogBody').append(body);$('dialog').showModal();}
   function showGroqSettings(){const root=el('div');root.append(el('p','hint','Klucz wklejasz tylko raz. Dzięki temu aplikacje EduHub mogą sprawdzać odpowiedzi dziecka.'));const bigHelp=el('a','btn btn-primary groq-easy-help','❓ Pokaż mi krok po kroku, jak zdobyć klucz');bigHelp.href='./groq-pomoc.html';root.append(bigHelp);root.append(el('p','hint','Masz już klucz? Wklej go w pole poniżej. Nie trzeba nic programować.'));
     const inp=field(root,'groqApiKey','Klucz API Groq',getGroqKey(),'gsk_...');inp.type='password';inp.autocomplete='off';inp.spellcheck=false;const showRow=el('div','micro-actions');const toggle=el('button','btn btn-outline btn-sm','👁 Pokaż / ukryj');toggle.onclick=()=>{inp.type=inp.type==='password'?'text':'password';};showRow.append(toggle);root.append(showRow);root.append(el('p','security-note','Klucz jest przechowywany tylko w localStorage tej przeglądarki. Jest dostępny dla kodu wszystkich importowanych aplikacji uruchamianych pod tym samym adresem. Importuj wyłącznie zaufane pliki HTML. Nie umieszczaj klucza w publicznym repozytorium.'));const status=el('div','test-output',getGroqKey()?'Status: klucz zapisany lokalnie':'Status: brak klucza (ustawienie domyślne)');root.append(status);const actions=el('div','form-actions');const save=el('button','btn btn-primary','Zapisz klucz');save.onclick=()=>{try{const key=inp.value.trim();localStorage.setItem(KEY_NAME,key);status.textContent=key?'✅ Klucz zapisany lokalnie.':'Brak klucza – pytania opisowe wymagające Groq mogą zostać pominięte.';refreshGroqIndicator();toast('Zapisano ustawienia Groq.');}catch(e){toast('Nie można zapisać klucza: '+e.message);}};
@@ -262,6 +295,8 @@
   $('closeDialog').onclick=()=>{$('dialog').close();if(recognition){recognition.abort();recognition=null;}};
   $('dialog').addEventListener('close',()=>{if(recognition){recognition.abort();recognition=null;}});
   $('backupBtn').onclick=exportBackup;$('restoreBtn').onclick=()=>$('backupInput').click();$('backupInput').onchange=e=>{if(e.target.files?.[0])restoreBackup(e.target.files[0]);e.target.value='';};
+  window.addEventListener('pageshow',event=>{if(event.persisted)refresh();else renderResumeLesson();});
+  window.addEventListener('storage',event=>{if(event.key===null || event.key.startsWith('eduhub:resume:'))renderResumeLesson();});
   window.addEventListener('online',()=>{setStatus();fetchCatalog({quiet:true});});window.addEventListener('offline',setStatus);setStatus();refreshGroqIndicator();initServiceWorker().then(async()=>{await refresh();await fetchCatalog({quiet:true});});
   if(location.hash==='#groq'){history.replaceState(null,'',location.pathname+location.search);showGroqSettings();}
 })();

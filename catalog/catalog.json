@@ -90,14 +90,14 @@
     {
       "id": "klasowka-w-swiecie-liczb",
       "name": "W świecie liczb · Klasówka z matematyki",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "grade": "4",
       "subject": "Matematyka",
       "icon": "🚂",
       "description": "Próbna klasówka z działu II, trening dziewięciu tematów i dogrywka. Dodatkowe wyzwania to zagadka z zegarem i rodzinna wycieczka.",
-      "html": "catalog/apps/klasowka-w-swiecie-liczb/1.0.0/index.html",
-      "sha256": "14b1d05ca4816c89228b300c5028c5d84e5bb6a2f8204499c81c8e6da7073a5c",
-      "sizeBytes": 58563
+      "html": "catalog/apps/klasowka-w-swiecie-liczb/1.1.0/index.html",
+      "sha256": "57b15f45f0c3e0cc6ac2f9a7e043ca8a6f60b2c4f1a0f8ad08aaac1bca0fc9a3",
+      "sizeBytes": 64309
     }
   ]
 }

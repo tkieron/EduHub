@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f41">
+<meta name="eduhub:class" content="4">
+<meta name="eduhub:subject" content="Matematyka">
+<meta name="eduhub:name" content="W świecie liczb · Klasówka z matematyki">
+<meta name="eduhub:version" content="1.1.0">
+<meta name="eduhub:resume" content="1">
+<title>W świecie liczb · Klasówka z matematyki</title>
+<style>:root{color-scheme:light;--ink:#17383b;--teal:#12645d;--dim:#526c6b;--line:#d7dfd7;--cream:#fbfaf5;--sun:#ffc65c;--dark:#133f41;--red:#943a33;--leaf:#e2f1df;--gold:#fff0ba;font-family:"DM Sans","Segoe UI",system-ui,sans-serif;font-size:16px;color:var(--ink);background:#f5f4ec}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 100% 0,#edf1e6,transparent 50%),#f5f4ec;min-height:100vh}button,input,select{font:inherit;color:inherit}button,.brand{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:default}button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible,[tabindex="0"]:focus-visible{outline:3px solid #c87916;outline-offset:3px}button{transition:background .13s,box-shadow .13s,transform .13s}button:active:not(:disabled){transform:translateY(1px)}.wrap{max-width:1050px;margin:auto;padding:0 30px}header{display:flex;align-items:center;gap:20px;padding:24px 0 21px}.brand{display:inline-flex;align-items:center;gap:9px;font-weight:850;letter-spacing:-1px;color:var(--ink);font-size:24px;text-decoration:none}.brandmark{width:34px;height:34px;background:var(--dark);color:#ffcf70;display:grid;place-items:center;border-radius:10px;font:700 26px Georgia,serif}.headerline{height:1px;flex:1;background:var(--line)}.course,footer{font-size:13px;font-weight:650;color:var(--dim)}.course b{color:#a36e22;padding:0 5px}main{min-height:65vh}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.12}h1,h2{letter-spacing:-.04em}h1{font-size:clamp(36px,5.9vw,66px)}h2{font-size:clamp(23px,3vw,32px)}h3{font-size:18px}.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:23px;background:var(--dark);color:#fff8e7;min-height:252px;display:flex;align-items:center}.hero-copy{position:relative;z-index:2;padding:34px 4.5%;width:57%}.hero-copy h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.02}.hero-copy h1 em{color:#ffd079}.kicker,.section-kicker{text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:800}.kicker{color:#c2e1d4;margin-bottom:15px}.hero-copy p{font-size:15px;max-width:340px;line-height:1.5;margin-top:14px;color:#d3e9dc}.landscape{position:absolute;width:52%;height:100%;right:0;bottom:0;z-index:-1}.settings,.sheet,.report{background:var(--cream);border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 0 #18352e07}.settings{margin-top:18px;padding:24px 28px}.settings h2{font-size:24px}.modes,.quests{display:grid;grid-template-columns:1fr 1fr;gap:12px}.modes{margin:18px 0}.mode,.quest{border:1px solid var(--line);background:#fffefa;border-radius:12px;padding:15px 16px;display:flex;text-align:left;align-items:center;gap:13px}.mode[aria-pressed=true]{background:#e8f2e7;border:2px solid var(--teal);padding:14px 15px}.mode:hover,.quest:hover,.option:hover:not(:disabled){background:#edf3e9}.mode strong,.quest strong{display:block;font-size:16px}.mode small,.quest small{display:block;font-size:13px;line-height:1.4;color:var(--dim);margin-top:3px}.ico{border-radius:11px;width:40px;height:40px;display:grid;place-items:center;background:#f2e8d6;color:#6e5131;flex:none}.ico svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.mode[aria-pressed=true] .ico{background:var(--dark);color:#ffcf70}.indicator{margin-left:auto;width:18px;height:18px;border:1.5px solid #96aaa0;border-radius:50%;flex:none}.mode[aria-pressed=true] .indicator{border:5px solid var(--teal);background:#fff}
+.setting-row,.actions,.stats,.row,.ticks,.options,.tokens,.dots{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.setting-row{justify-content:space-between;gap:15px;padding-top:15px;border-top:1px solid var(--line)}.field{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.field>span{font-size:14px;font-weight:700}.primary,.outline,.quiet,.smallbtn,.chip,.topicchip,.option,.word,.tab{border:1px solid var(--line);background:white;border-radius:9px;font-weight:700}.primary,.outline,.quiet{padding:12px 17px;min-height:45px}.primary{background:var(--teal);color:white;border-color:var(--teal)}.primary:hover:not(:disabled){background:#0c504b}.primary:disabled{background:#e1e7de;color:#65766a;border-color:#e1e7de}.outline:hover,.quiet:hover,.chip:hover,.topicchip:hover{background:#f1f1e8}.quiet{color:var(--dim);background:transparent;border-color:transparent}.chip,.topicchip,.tab{padding:9px 12px;min-height:41px}.chip[aria-pressed=true],.tab[aria-pressed=true]{background:var(--dark);color:#fff}.topicchip[aria-pressed=true]{background:#ddede1;color:#13564a;border-color:#7ba791}.topics{padding-bottom:17px}.topics p,.note,.intro{font-size:14px;color:var(--dim);line-height:1.55}.topics .options{margin:9px 0}.questsbox{margin-top:24px}.questsbox h2{margin-bottom:12px;font-size:21px}.quest{position:relative;box-shadow:0 2px 0 #21332d09}.quest .ico{background:#f5dcab}.quest:nth-child(2) .ico{background:#d7e7e7;color:#235a65}.arrow{margin-left:auto;font-size:21px}.section-kicker{color:#35695d;margin:2px 0 10px}.sheet,.report{padding:clamp(18px,4vw,39px)}.playtop{margin:6px 0 14px}.playtop .row{justify-content:space-between}.back{background:transparent;border:0;color:var(--dim);font-weight:650;padding:8px 0}.track{height:8px;background:#dce3d8;border-radius:10px;margin:10px 0;overflow:hidden}.track i,.meter i{display:block;background:var(--teal);height:100%;border-radius:inherit;transition:width .25s}.stats{justify-content:space-between;font-size:13px;color:var(--dim);font-weight:650}.stats strong{color:var(--ink)}.sheet h1,.report h1{font-size:clamp(27px,4vw,40px);line-height:1.16}.stimulus{margin:18px 0;color:var(--dark);font-weight:700;font-size:clamp(22px,3.4vw,34px);line-height:1.36;overflow-wrap:anywhere}.intro{margin:12px 0}.board{background:#edf2e8;border:1px solid #d7e1d3;border-radius:12px;padding:12px;margin:16px 0}.answerblock{margin:22px 0 16px}.options{align-items:stretch}.option,.word{padding:12px 16px;min-height:46px;min-width:48px;text-align:center;font-size:17px}.option[aria-pressed=true],.word[aria-pressed=true]{border:2px solid var(--teal);padding:11px 15px;background:#e2f0e3}.answerblock label{display:grid;gap:6px;font-size:14px;font-weight:700}.inputs{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.inputs input{width:10em;max-width:100%;min-height:47px;background:#fff;border:1.5px solid #9bada4;border-radius:8px;padding:8px 12px;font-size:21px}.inputs .short{width:5.8em}.inputs input[readonly]{background:#eef1ea}.picked{border:1px dashed #93a69b;background:#fffef8;padding:13px;min-height:56px;border-radius:9px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 12px}.word{font-size:16px}.picked .word{background:#e6eee1}.muted{color:var(--dim)}.option:disabled,.word:disabled{opacity:.65}.note{margin-top:10px}.sheet .actions{border-top:1px solid var(--line);padding-top:17px;margin-top:20px}.feedback{margin:16px 0 0;padding:14px 16px;border-radius:9px;line-height:1.5}.feedback b{display:block}.feedback.bad{color:#852f29;background:#fbe7df}.feedback.good{color:#1c583f;background:var(--leaf)}.feedback.shown,.hint{color:#655022;background:var(--gold)}.hint{padding:12px 14px;border-radius:8px;margin:12px 0}.invalid{border-color:#ae4c40!important;background:#fff1eb!important}.valid{border-color:#5d936e!important;background:#e7f2e8!important}.solution{border-color:#ac8b36!important;background:#fff1b8!important}.axis{margin:20px 0}.axis-body{display:grid;position:relative;isolation:isolate;align-items:start;border-bottom:0;margin:0 9px}.axis-body:before{content:"";position:absolute;top:25px;left:2%;right:0;height:2px;background:var(--dark);z-index:-1}.axis-body:after{content:"";position:absolute;top:21px;right:-5px;border:5px solid transparent;border-left-color:var(--dark);border-right:0}.tick{position:relative;text-align:center;align-self:start;background:transparent;color:var(--ink);border:0;height:68px;padding:0;border-radius:6px;font-weight:750;min-width:0}.tick b{position:absolute;top:0;left:0;right:0;line-height:18px;height:18px;color:var(--teal);font-size:15px}.tick i{position:absolute;height:11px;width:2px;background:var(--dark);top:21px;left:50%}.tick small{position:absolute;left:50%;transform:translateX(-50%);top:38px;font-size:clamp(11px,2.7vw,16px);white-space:nowrap}.tick.on i,.tick.point i{width:12px;height:12px;border-radius:50%;margin-left:-5px;background:var(--teal)}button.tick:hover:not(:disabled){background:#b7dcc34a}button.tick[aria-pressed=true]{background:#cfdfce}.clockcanvas{display:block;width:min(230px,90%);margin:auto;height:auto;touch-action:manipulation}.clocktabs{justify-content:center;margin-top:6px}.axis input{max-width:100%}.tablewrap{overflow:auto;margin:15px 0;border:1px solid var(--line);border-radius:9px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}th{background:#e4ede1;color:#2f5951}tr:last-child td{border-bottom:0}tbody tr:nth-child(2n){background:#f5f6ed}.bigscore{font:600 clamp(40px,8vw,70px) Georgia,serif;color:var(--teal);margin:15px 0}.report .actions{margin:23px 0}.report h2{font-size:22px;margin:18px 0 9px}.rep-line{display:grid;grid-template-columns:minmax(140px,1.3fr) minmax(45px,1fr) 54px;gap:12px;align-items:center;font-size:14px;padding:5px 0}.meter{height:7px;border-radius:8px;background:#dce5d9}.report details{margin-top:20px}.report summary{font-weight:700;cursor:pointer}.reviewline{font-size:14px;padding:11px 0;border-bottom:1px solid var(--line);line-height:1.5}.pill{display:inline-flex;align-items:center;padding:5px 9px;border-radius:50px;color:#246058;background:#e1eddf;font-size:12px;font-weight:750}.reviewline strong,.reviewline span{display:block}footer{display:flex;justify-content:space-between;margin:23px 0 25px;font-size:11px;font-weight:550}dialog{border:1px solid #a0b5a9;border-radius:16px;padding:25px;max-width:min(440px,92vw);color:var(--ink);background:var(--cream)}dialog p{margin:12px 0 20px;color:var(--dim)}dialog::backdrop{background:#10282277}
+@media(max-width:690px){.wrap{padding:0 14px}header{padding:13px 2px;gap:10px}.hero{min-height:206px}.hero-copy{padding:22px 18px;width:66%}.hero-copy h1{font-size:clamp(39px,8.5vw,55px)}.hero-copy p{font-size:13px;max-width:215px}.landscape{width:48%;right:-4%}.settings{padding:17px}.mode,.quest{padding:11px;gap:8px}.mode[aria-pressed=true]{padding:10px}.indicator{display:none}.modes,.quests{gap:8px}.mode small,.quest small{font-size:12px}.mode strong,.quest strong{font-size:15px}.mode .ico{width:31px;height:34px}.quests{grid-template-columns:1fr}.setting-row>.primary{width:100%}.field{gap:7px}.sheet .actions{gap:6px}.quiet,.outline,.primary{padding:10px 13px}.modes{margin:13px 0}.course{font-size:12px}table{font-size:13px}th,td{padding:8px}.board{padding:8px}.axis-body{margin:0 3px}.inputs input{max-width:100%}.questsbox{margin-top:18px}}
+@media(max-width:420px){.mode{align-items:flex-start;flex-direction:column}.mode .ico{width:28px;height:28px}.mode .ico svg{width:18px}.hero-copy{width:70%}.hero-copy p{max-width:185px}.hero-copy .kicker{font-size:10px}.field>span{width:100%}.rep-line{grid-template-columns:1.7fr .65fr auto}.tick small{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+.rules{font-size:13px;color:var(--dim);margin:12px 0 0}.rules summary{cursor:pointer;width:fit-content}.rules p{max-width:650px;line-height:1.55;margin-top:7px}.railtrack{position:relative;padding-top:15px}.railtrack .track{margin:6px 0 10px}.engine{position:absolute;bottom:6px;transform:translateX(-50%) scaleX(-1);line-height:1;font-size:20px;pointer-events:none}.tab.valid,.tab.solution,.tab.invalid{color:#213f38}.tab[aria-pressed=true].invalid{outline:2px solid #ac5147}.axis .tick.on.invalid{background:#f9d9d2!important}
+.landscape{object-fit:cover;object-position:65% center}.axis-body .tick i{pointer-events:none}
+@media(max-width:690px){.landscape{mask-image:linear-gradient(to right,transparent,#000 18%)}}
+</style></head>
+<body><div class="wrap"><header><a class="brand" href="#start" data-act="home"><span class="brandmark" aria-hidden="true">∑</span> EduHub</a><span class="headerline"></span><span class="course">Matematyka <b>·</b> Klasa 4</span></header><p class="hint" id="saveStatus" role="status" hidden></p><main id="app"></main><footer><span>EduHub · Matematyka</span><span>Dział II · W świecie liczb</span></footer></div>
+<dialog id="leave"><h2>Wrócić na początek?</h2><p>Na ekranie początkowym możesz później wybrać „Przywróć lekcję”.</p><div class="actions"><button data-act="stay" class="primary">Gram dalej</button><button data-act="leave" class="outline">Wróć na początek</button></div></dialog>
+<dialog id="replaceRound"><h2>Rozpocząć nową rundę?</h2><p>Nowa runda zastąpi niedokończoną lekcję.</p><div class="actions"><button class="primary" data-act="cancelNew" autofocus>Wróć</button><button class="outline" data-act="confirmNew">Zastąp i rozpocznij</button></div></dialog>
+<script>const units=['','jeden','dwa','trzy','cztery','pięć','sześć','siedem','osiem','dziewięć'];
+const teens=['dziesięć','jedenaście','dwanaście','trzynaście','czternaście','piętnaście','szesnaście','siedemnaście','osiemnaście','dziewiętnaście'];
+const tens=['','','dwadzieścia','trzydzieści','czterdzieści','pięćdziesiąt','sześćdziesiąt','siedemdziesiąt','osiemdziesiąt','dziewięćdziesiąt'];
+const hundreds=['','sto','dwieście','trzysta','czterysta','pięćset','sześćset','siedemset','osiemset','dziewięćset'];
+const groupNames=[['','',''],['tysiąc','tysiące','tysięcy'],['milion','miliony','milionów'],['miliard','miliardy','miliardów']];
+const AXES=[[0,1],[0,2],[2,3],[5,5],[10,5],[20,10],[25,5],[50,10],[100,25],[125,125],[200,50],[400,100],[15,3],[1000,250],[500,500],[20,3],[100,100]];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+function groupForm(n,index){if(index===0)return '';if(n===1)return groupNames[index][0];let tensN=n%100,tail=n%10;return groupNames[index][(tail>=2&&tail<=4&&!(tensN>=12&&tensN<=14))?1:2]}
+function subThousand(n){let parts=[];let h=Math.floor(n/100),rest=n%100,t=Math.floor(rest/10),u=rest%10;if(h)parts.push(hundreds[h]);if(rest>=10&&rest<=19)parts.push(teens[rest-10]);else{if(t)parts.push(tens[t]);if(u)parts.push(units[u])}return parts.join(' ')}
+function numberToWords(n){if(!Number.isSafeInteger(n)||n<0||n>999999999999)throw Error('Nieobsługiwana liczba');if(n===0)return 'zero';let parts=[];for(let idx=0;n>0;idx++,n=Math.floor(n/1000)){let chunk=n%1000;if(!chunk)continue;let prefix=idx>0&&chunk===1?'':subThousand(chunk);let suffix=groupForm(chunk,idx);parts.unshift([prefix,suffix].filter(Boolean).join(' '))}return parts.join(' ')}
+function numberQuestion(){let digits=pick([4,4,5,5,6,6,7,7,8,8,9,9,10,11]);let base=10**(digits-1);let n=rnd(base,Math.min(base*10-1,999999999999));const pattern=rnd(0,6);if(pattern===0)n=Math.floor(n/1000)*1000;if(pattern===1)n=Math.floor(n/100)*100;if(pattern===2)n=Math.floor(n/1000000)*1000000||1000000;if(pattern===3)n=Math.floor(n/1000)*1000+rnd(1,9);if(pattern===4)n=Math.floor(n/10)*10;if(pattern===5)n=Math.floor(n/100000)*100000+rnd(1,99);n=Math.max(1000,n);return n}
+const measures={length:[['mm',1],['cm',10],['dm',100],['m',1000],['km',1000000]],mass:[['g',1],['dag',10],['kg',1000],['t',1000000]]};
+
+const topics={numbers:'Liczby wielocyfrowe',axis:'Oś liczbowa',compare:'Porównywanie liczb',length:'Jednostki długości',mass:'Jednostki masy',roman:'System rzymski',calendar:'Kalendarz i wieki',clock:'Zegar i czas',money:'Zakupy i podróże'};
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const pad=n=>String(n).padStart(2,'0');
+const clockTime=n=>pad(Math.floor(((n%1440)+1440)%1440/60))+':'+pad(((n%60)+60)%60);
+const pln=g=>Math.floor(g/100)+' zł '+pad(g%100)+' gr';
+const num=(label,value)=>({label,value:String(value),kind:'number'});
+const chars=(label,value)=>({label,value:String(value),kind:'roman'});
+const choice=(options,value)=>({kind:'choice',options:options.map(String),value:String(value)});
+const promptQ=(title,display,fields,explain,extra={})=>({title,display,fields,explain,...extra});
+const tidy=xs=>[...new Set(xs.map(String))];
+function buildWords(n){
+ const words=numberToWords(n).split(' ');
+ const extras=shuffle(['tysiąc','milionów','pięćset','siedemdziesiąt','dwanaście','osiem'].filter(w=>!words.includes(w))).slice(0,2);
+ return {kind:'tokens',label:'Klikaj słowa w odpowiedniej kolejności. Dotknij dodanego słowa, aby je usunąć.',options:shuffle([...words,...extras]),value:words.join(' ')};
+}
+function roman(n){
+ let result='';for(const [v,s] of [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']]){
+ while(n>=v){result+=s;n-=v}
+ }return result;
+}
+const dayMs=86400000;
+const day=(y,m,d)=>Date.UTC(y,m-1,d)/dayMs;
+function dateLabel(d){let x=new Date(d*dayMs);return pad(x.getUTCDate())+'.'+pad(x.getUTCMonth()+1)+'.'+x.getUTCFullYear()}
+const dateOf=d=>new Date(d*dayMs);
+const numberGroup=['jedności','tysięcy','milionów','miliardów'];
+const ranks=['jedności','dziesiątek','setek'];
+const hints={numbers:'Podziel zapis na grupy po trzy cyfry, zaczynając od prawej.',axis:'Policz odcinki między podpisanymi kreskami. Podziel przez tę liczbę różnicę podpisów.',compare:'Porównaj liczbę cyfr, a potem cyfry od lewej aż do pierwszej różnicy.',length:'1 km = 1000 m, 1 m = 10 dm = 100 cm, a 1 cm = 10 mm.',mass:'1 t = 1000 kg, 1 kg = 100 dag, 1 dag = 10 g.',roman:'IV = 4, IX = 9, XL = 40, XC = 90, CD = 400, CM = 900.',calendar:'Przy liczeniu upływu dni zacznij od dnia po dacie początkowej. W roku przestępnym luty ma 29 dni.',clock:'1 godzina to 60 minut. Kwadrans to 15 minut. Cała doba ma 24 godziny.',money:'Rozpisz każdy koszt osobno. 1 złoty to 100 groszy.'};
+function numbers(v){
+ if(v===0){const n=pick([6030,271400,872001,1200708,340501,14009,280600,85002,309020,200015,402031,720045,306080])+rnd(0,5);
+ return promptQ('Ułóż słowny zapis liczby.',fmt(n),[buildWords(n)],fmt(n)+' to '+numberToWords(n)+'.');}
+ if(v===1){const n=numberQuestion();return promptQ('Zapisz liczbę cyframi.',numberToWords(n),[num('Liczba',n)],numberToWords(n)+' = '+fmt(n)+'.');}
+ if(v===2){const n=rnd(100,999)*1e9+rnd(1,999)*1e6+rnd(1,999)*1000+rnd(1,999),g=rnd(0,3),r=rnd(0,2),d=Math.floor(n/10**(3*g+r))%10;
+ return promptQ('Odczytaj cyfrę z właściwej grupy.',fmt(n),[num('Cyfra '+ranks[r]+' w grupie '+numberGroup[g],d)],'Grupa '+numberGroup[g]+' to '+String(Math.floor(n/1000**g)%1000).padStart(3,'0')+'. Szukana cyfra to '+d+'.');}
+ const size=rnd(4,8),low=rnd(0,1)===1;let n=(low?'1023456789':'9876543210').slice(0,size);
+ return promptQ('Znajdź liczbę o różnych cyfrach.',(low?'Najmniejsza':'Największa')+' liczba '+['','','','','cztero','pięcio','sześcio','siedmio','ośmio'][size]+'cyfrowa o różnych cyfrach.',[num('Liczba',n)],low?'Pierwsza cyfra to 1. Potem dobieramy najmniejsze dostępne cyfry. Wynik to '+fmt(n)+'.':'Układamy różne cyfry od 9 w dół. Wynik to '+fmt(n)+'.');
+}
+function axis(v){
+ const [start,step]=pick(AXES),at=i=>start+step*i,i=pick([1,2,4,5]),j=pick([6,7]);let labels={0:fmt(start),3:fmt(at(3))},marks={};let title,fields,explain,display='';
+ if(v===0){title='Odczytaj współrzędną punktu A.';marks[i]='A';fields=[num('Współrzędna A',at(i))];explain='Jedna działka to '+step+'. Od podpisu '+fmt(start)+' do punktu A mijamy '+i+' '+(i===1?'odcinek':i<5?'odcinki':'odcinków')+'. A = '+fmt(at(i))+'.';}
+ if(v===1){title='Zaznacz punkt B na osi.';display='B = '+fmt(at(i));fields=[{kind:'axis',label:'Dotknij właściwej kreski.',value:String(i),answerText:'B = '+fmt(at(i))}];explain='Od '+start+' wykonaj '+i+' skoków po '+step+'.';}
+ if(v===2){title='Oblicz różnicę współrzędnych.';display='B − A = ?';marks[i]='A';marks[j]='B';fields=[num('Różnica',at(j)-at(i))];explain='A = '+at(i)+', B = '+at(j)+'. Różnica to '+(j-i)+' · '+step+' = '+(at(j)-at(i))+'.';}
+ if(v===3){
+  const ids=shuffle([1,2,4,5,6,7]).slice(0,3);
+  const letters=['A','B','C'];
+  fields=ids.map((id,k)=>({kind:'axis',letter:letters[k],value:String(id),answerText:letters[k]+' = '+fmt(at(id))}));
+  return promptQ('Zaznacz trzy punkty na osi.',fields.map(f=>f.answerText).join('   ·   '),fields,'Jedna działka ma wartość '+step+'. Od lewej punkty stoją w kolejności '+letters.slice().sort((a,b)=>ids[letters.indexOf(a)]-ids[letters.indexOf(b)]).join(', ')+'.',{axis:{labels,marks},multiAxis:true});
+ }
+ return promptQ(title,display,fields,explain,{axis:{labels,marks}});
+}
+function compare(v){
+ let a=rnd(1100,99300),b=a+pick([-100,-10,-1,0,1,10,100]);if(v===0){let ans=a===b?'=':a>b?'>':'<';return promptQ('Wstaw właściwy znak.',fmt(a)+'　□　'+fmt(b),[choice(['<','=','>'],ans)],fmt(a)+' '+ans+' '+fmt(b)+'.');}
+ if(v===1){let base=rnd(100,980)*10;let xs=[base,base+9,base+90,base+900];let up=rnd(0,1)===1;if(!up)xs.reverse();let opts=shuffle(xs.slice()).map(fmt);
+ return promptQ(up?'Ułóż liczby od najmniejszej.':'Ułóż liczby od największej.','',[{kind:'tokens',label:'Wybieraj liczby po kolei.',options:opts,value:xs.map(fmt).join('|'),sep:'|'}],xs.map(fmt).join(up?' < ':' > ')+'.');}
+ let h=rnd(1,8),t=rnd(2,8),last=rnd(2,8);let r=h*100+t*10+last;
+ return promptQ('Uzupełnij lukę w nierówności.',h+'□'+last+' > '+r,[num('Najmniejsza pasująca cyfra',t+1)],'Cyfra dziesiątek musi być większa od '+t+'. Najmniejsza taka cyfra to '+(t+1)+'.');
+}
+function measurement(cat,v){
+ const u=measures[cat],big=rnd(1,u.length-1),small=rnd(0,big-1),[large,L]=u[big],[little,S]=u[small],factor=L/S,n=rnd(2,28),rest=rnd(1,Math.min(factor-1,95));let val=n*factor;
+ if(v===0||v===1){let mixed=v===1;if(mixed)val+=rest;
+ const rev=!mixed&&rnd(0,1)===1,from=rev?fmt(val)+' '+little:n+' '+large+(mixed?' '+rest+' '+little:''),to=rev?large:little,ans=rev?n:val;
+ return promptQ('Zamień jednostki.',from+' = ? '+to,[num('Wynik w '+to,ans)],'1 '+large+' = '+fmt(factor)+' '+little+'. '+from+' = '+fmt(ans)+' '+to+'.');}
+ if(v===5){
+  const count=n*factor+rest;
+  return promptQ('Rozłóż wynik na dwie jednostki.',fmt(count)+' '+little,[num('Liczba pełnych jednostek ('+large+')',n),num('Reszta ('+little+')',rest)],fmt(count)+' '+little+' = '+n+' '+large+' '+rest+' '+little+'.',{hint:'Policz, ile razy mieści się cała większa jednostka. Resztę zapisz w mniejszej.'});
+ }
+ if(v===2){let diff=pick([-1,0,1]);val+=rest;const left=n+' '+large+' '+rest+' '+little,right=fmt(val+diff)+' '+little,s=diff===0?'=':diff<0?'>':'<';return promptQ('Porównaj wielkości.',left+'　□　'+right,[choice(['<','=','>'],s)],left+' = '+fmt(val)+' '+little+', więc '+left+' '+s+' '+right+'.');}
+ if(v===3){const xs=[(n-1)+' '+large,fmt(n*factor-1)+' '+little,n+' '+large,fmt(n*factor+rest)+' '+little];
+ return promptQ('Ułóż miary od najmniejszej.','',[{kind:'tokens',label:'Wybieraj miary w kolejności rosnącej.',options:shuffle(xs.slice()),value:xs.join('|'),sep:'|'}],xs.join(' < ')+'.');}
+ const count=rnd(2,7);
+ return cat==='mass'?promptQ('Ile ważą wszystkie paczki?',count+' paczek po '+n+' dag i jedna paczka o masie 1 kg.',[num('Łączna masa w gramach',count*n*10+1000)],count+' · '+n+' · 10 g + 1000 g = '+(count*n*10+1000)+' g.'):promptQ('Jaką drogę pokonał ślimak?','Najpierw '+n+' cm, a potem jeszcze '+count+' dm i '+rest+' mm.',[num('Cała droga w milimetrach',n*10+count*100+rest)],n*10+' mm + '+count*100+' mm + '+rest+' mm = '+(n*10+count*100+rest)+' mm.');
+}
+function romanTask(v){
+ const n=pick([4,9,19,39,49,90,106,138,244,461,527,564,805,944,1001,1122,1406,1832,1876,1949,2010,2446,2699,3469,rnd(10,3499)]),s=roman(n);
+ if(v===0)return promptQ('Odczytaj liczbę rzymską.',s,[num('Liczba zapisana cyframi arabskimi',n)],s+' = '+fmt(n)+'.',{hint:hints.roman});
+ if(v===1)return promptQ('Zapisz liczbę znakami rzymskimi.',fmt(n),[chars('Zapis rzymski',s)],fmt(n)+' = '+s+'.');
+ if(v===2){let a=rnd(20,99),b=rnd(2,19),add=rnd(0,1),z=add?a+b:a-b;return promptQ('Oblicz i zapisz wynik na dwa sposoby.',roman(a)+(add?' + ':' − ')+roman(b),[num('Cyfry arabskie',z),chars('Znaki rzymskie',roman(z))],a+(add?' + ':' − ')+b+' = '+z+' = '+roman(z)+'.');}
+ const decoys=tidy([s,roman(n+1),roman(n-1),roman(n+10)]);return promptQ('Wybierz poprawny zapis rzymski.',fmt(n),[choice(shuffle(decoys),s)],fmt(n)+' = '+s+'.');
+}
+function calendar(v){
+ if(v===0){const y=pick([100,101,1400,1500,1601,1651,1799,1800,1801,1900,1901,1999,2000,2001,2023]),c=Math.ceil(y/100);return promptQ('W którym wieku był ten rok?',y+' r.',[choice(shuffle([roman(c-1||c+2),roman(c),roman(c+1)]),roman(c))],roman(c)+' wiek trwał od '+((c-1)*100+1)+' do '+(c*100)+' roku.',{hint:'I wiek obejmuje lata 1–100. Kolejny wiek zaczyna się w roku kończącym się na 01.'});}
+ const y=pick([2023,2024,2025,2028]),start=pick([day(y,2,rnd(19,26)),day(y,4,rnd(20,28)),day(y,12,rnd(21,29))]),n=rnd(10,25),end=start+n;
+ if(v===1)return promptQ('Ile dni minęło między datami?',dateLabel(start)+' → '+dateLabel(end),[num('Liczba dni',n)],'Od '+dateLabel(start)+' do '+dateLabel(end)+' mija '+n+' dni. Dzień początkowy ma numer 0.');
+ if(v===2){const delta=pick([-1,1]),d=start+delta*n;return promptQ('Podaj datę.',n+' dni '+(delta===1?'po dniu ':'przed dniem ')+dateLabel(start),[num('Dzień',dateOf(d).getUTCDate()),num('Miesiąc',dateOf(d).getUTCMonth()+1),num('Rok',dateOf(d).getUTCFullYear())],'Szukana data to '+dateLabel(d)+'.');}
+ if(v===3){const d=pick([day(y,1,21),day(y,3,26),day(y,2,28),day(y,4,15),day(y,7,9)]),ordinal=d-day(y,1,1)+1,remaining=day(y,12,31)-d;return promptQ('Który to dzień roku?',dateLabel(d)+' · rok '+(day(y+1,1,1)-day(y,1,1)===366?'przestępny':'zwykły'),[num('Numer dnia w roku',ordinal),num('Ile dni zostanie po tym dniu?',remaining)],'To dzień nr '+ordinal+'. Do końca roku pozostanie '+remaining+' dni.');}
+ const m=pick([1,2,4,5,7,8,10,11]),seasons=['zima','wiosna','lato','jesień'],quarter=Math.ceil(m/3),months=['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'];return promptQ('Odczytaj datę.',rnd(1,23)+' '+roman(m)+' '+y,[choice(shuffle(months.filter((_,i)=>[m-1,(m+2)%12,(m+5)%12,(m+8)%12].includes(i))),months[m-1]),choice(['I kwartał','II kwartał','III kwartał','IV kwartał'],roman(quarter)+' kwartał'),choice(seasons,seasons[quarter-1])],months[m-1]+' to '+roman(quarter)+' kwartał. W Polsce jest wtedy '+seasons[quarter-1]+'.',{labels:['Miesiąc','Kwartał','Pora roku w Polsce'],hint:'Miesiące numerujemy od I do XII. Jeden kwartał trwa trzy miesiące.'});
+}
+function clock(v){
+ const t=rnd(6,19)*60+rnd(0,59),len=rnd(61,195),durFields=n=>[num('Godziny',Math.floor(n/60)),num('Minuty',n%60)];
+ if(v===0){const h=rnd(1,12),m=pick([0,5,10,15,20,25,30,35,40,45,50,55]);return promptQ('Którą godzinę wskazuje zegar?','Podaj godzinę w zapisie 12-godzinnym.',[num('Godzina',h),num('Minuty',m)],'Krótka wskazówka pokazuje godziny, a długa minuty. Jest '+h+':'+pad(m)+'.',{clock:{h,m},hint:'Każda duża kreska na tarczy oznacza 5 minut. Zacznij od dwunastki.'});}
+ if(v===1){const start=pick([t,23*60+rnd(4,55)]),end=start+len;return promptQ('Ile czasu upłynęło?',clockTime(start)+' → '+clockTime(end)+(end>=1440?' następnego dnia':''),durFields(len),'Od '+clockTime(start)+' do '+clockTime(end)+' upływa '+len+' min, czyli '+Math.floor(len/60)+' godz. '+len%60+' min.');}
+ if(v===2){let end=rnd(0,1)===1,answer=end?t+len:t;return promptQ(end?'O której zakończy się spektakl?':'O której rozpoczął się trening?',(end?'Początek o '+clockTime(t):'Koniec o '+clockTime(t+len))+'. Czas trwania to '+len+' min.',[num('Godzina (0–23)',Math.floor(answer/60)),num('Minuty',answer%60)],clockTime(t)+' + '+len+' min = '+clockTime(t+len)+'.');}
+ if(v===3){let h=rnd(1,11),m=pick([15,30,45]),names=['pierwszej','drugiej','trzeciej','czwartej','piątej','szóstej','siódmej','ósmej','dziewiątej','dziesiątej','jedenastej','dwunastej'],gen=['pierwsza','druga','trzecia','czwarta','piąta','szósta','siódma','ósma','dziewiąta','dziesiąta','jedenasta','dwunasta'];return promptQ('Ustaw wskazówki zegara.',m===15?'Kwadrans po '+names[h-1]+'.':m===30?'Wpół do '+names[h]+'.':'Za kwadrans '+gen[h]+'.',[{kind:'setclock',value:h+':'+pad(m),label:'Wybierz wskazówkę i dotknij liczby na tarczy.'}],'Właściwa godzina to '+h+':'+pad(m)+'.',{clock:{edit:true},hint:'Wpół do ósmej to 7:30. Na tarczy 3 oznacza 15 minut, 6 oznacza 30, a 9 oznacza 45.'});}
+ const unit=pick(['s','min']),whole=rnd(1,9),rest=rnd(1,59),val=whole*60+rest;
+ return promptQ('Zamień jednostki czasu.',val+' '+unit,unit==='s'?[num('Minuty',whole),num('Sekundy',rest)]:durFields(val),val+' = '+whole+' · 60 + '+rest+'.');
+}
+const railTable={headers:['Bilet dla 1 osoby','Wrocław → Gdańsk','Gdańsk → Wrocław'],rows:[['Normalny','56 zł 50 gr','67 zł 50 gr'],['Ulgowy','27 zł 50 gr','34 zł 70 gr']]};
+const offerTable={headers:['Atrakcja','Cena za osobę'],rows:[['Rejs','23 zł'],['Park rozrywki','21 zł'],['Lody','7 zł'],['Muzeum','17 zł']]};
+function money(v){
+ if(v===0){let n=rnd(2,4),price=rnd(4,11)*100+pick([20,30,50,70]),change=5000-n*price;return promptQ('Ile reszty dostaniesz?',n+' bilety po '+pln(price)+'. Płacisz banknotem 50 zł.',[num('Złote',Math.floor(change/100)),num('Grosze',change%100)],'50 zł − '+n+' · ('+pln(price)+') = '+pln(change)+'.');}
+ if(v===1){let n=rnd(61,260),fee=rnd(3,8),extra=rnd(2,4),steps=Math.ceil((n-60)/30);
+ return promptQ('Ile zapłacisz za parking?', 'Postój trwa '+n+' min. Pierwsza godzina kosztuje '+fee+' zł, a każde następne rozpoczęte 30 minut kosztuje '+extra+' zł.',[num('Opłata w złotych',fee+steps*extra)],'Po pierwszej godzinie zostaje '+(n-60)+' min. Liczba płatnych odcinków po 30 min wynosi '+steps+'. Opłata to '+fee+' + '+steps+' · '+extra+' = '+(fee+steps*extra)+' zł.',{hint:'Nawet jedna minuta kolejnego półgodzinnego odcinka oznacza opłatę za cały odcinek.'});}
+ let nights=rnd(2,8),rate=pick([140,180,210]),start=day(2026,7,rnd(24,30));
+ return promptQ('Ile kosztuje pobyt w pensjonacie?','Przyjazd '+dateLabel(start)+', wyjazd '+dateLabel(start+nights)+'. Cena za pokój to '+rate+' zł za noc.',[num('Koszt pobytu w złotych',nights*rate)],nights+' nocy · '+rate+' zł = '+(nights*rate)+' zł.');
+}
+const makers={numbers,axis,compare,length:v=>measurement('length',v),mass:v=>measurement('mass',v),roman:romanTask,calendar,clock,money};
+const variants={numbers:4,axis:4,compare:3,length:6,mass:6,roman:4,calendar:5,clock:5,money:3};
+function trip(){
+ const steps=[
+ promptQ('Czy bagaż mieści się w limicie?','Torba waży 7 kg 60 dag, a walizka 12 kg 70 dag. Limit wynosi 20 kg.',[choice(['Tak','Nie'],'Nie'),num('Łączna masa w gramach',20300)],'7600 g + 12 700 g = 20 300 g. To o 300 g ponad limit.',{labels:['Czy zmieszczą się w limicie?','']}),
+ promptQ('Ile nocy rodzina spędzi w Pradze?','Przyjazd 27 lipca o 16:00, wyjazd 2 sierpnia o 9:00. Pokój dla całej rodziny kosztuje 210 zł za noc.',[num('Liczba nocy',6),num('Koszt całego pobytu w złotych',1260)],'Rodzina nocuje 27, 28, 29, 30 i 31 lipca oraz 1 sierpnia. 6 · 210 zł = 1260 zł.'),
+ promptQ('Jak długo jedzie pociąg do Gdańska?','Wrocław 8:37 → Gdańsk 13:25',[num('Godziny',4),num('Minuty',48)],'Od 8:37 do 9:00 są 23 min, potem 4 godziny i jeszcze 25 min. Razem 4 godz. 48 min.'),
+ promptQ('Ile kosztują bilety w obie strony?','Jadą dwie osoby dorosłe i Ela. Tylko Ela ma bilet ulgowy.',[num('Złote',310),num('Grosze',20)],'Dorośli płacą 2 · (56,50 zł + 67,50 zł) = 248 zł. Bilety Eli kosztują 62,20 zł. Razem 310,20 zł.',{table:railTable}),
+ promptQ('Ile kosztują atrakcje dla całej rodziny?','Każda z trzech osób wybiera wszystkie cztery atrakcje.',[num('Koszt w złotych',204)],'23 + 21 + 7 + 17 = 68 zł na osobę. 3 · 68 zł = 204 zł.',{table:offerTable}),
+ promptQ('Ile wyda rodzina na jedną noc i posiłki?','Trzy osoby zostają na jedną noc. Każda kupuje obiadokolację za 36 zł oraz nocleg ze śniadaniem za 120 zł.',[num('Koszt w złotych',468)],'3 · (36 zł + 120 zł) = 468 zł.'),
+ promptQ('Jak długo potrwa powrót?','Gdańsk 11:46 → Wrocław 16:57',[num('Godziny',5),num('Minuty',11)],'11:46 + 5 godz. = 16:46. Jeszcze 11 min do 16:57.'),
+ promptQ('Zaplanuj wycieczkę klasową.','Dla 12 osób masz 360 zł. Wybierz dwie atrakcje dla każdego ucznia tak, aby wykorzystać jak najwięcej z budżetu.',[choice(['Rejs i lody','Park rozrywki i lody','Lody i muzeum','Rejs i park rozrywki'],'Rejs i lody'),num('Koszt wybranej pary dla całej klasy w złotych',360)],'Rejs i lody kosztują 23 + 7 = 30 zł na osobę. 12 · 30 zł = 360 zł, czyli dokładnie tyle, ile wynosi budżet.',{table:offerTable})
+ ];return steps.map((q,i)=>({...q,topic:['mass','calendar','clock','money','money','money','clock','money'][i]}));
+}
+const people={headers:['Osoba','Rok ur.','Zawód','Wzrost'],rows:[['Karol Most',1988,'piekarz','177 cm'],['Nina Nos',1975,'bibliotekarka','180 cm'],['Waldek Wąs',1981,'grafik','195 cm'],['Jan Bratek',1992,'księgowy','167 cm'],['Kasia Młotek',1990,'laryngolog','175 cm'],['Adam Adamski',1971,'laryngolog','169 cm']]};
+function mystery(){
+ const qs=[
+ promptQ('Odczytaj współrzędne trzech znaków.','', [num('Gwiazdka ★',3500),num('Serce ♥',3510),num('Słońce ☀',3515)],'Jedna działka ma 5 jednostek. Znaki stoją na 3500, 3510 i 3515.',{axis:{count:8,labels:{0:'3 480',2:'3 490'},marks:{4:'★',6:'♥',7:'☀'}},clue:'Szukana osoba nie jest księgowym.'}),
+ promptQ('Który zapis oznacza 1832?','',[choice(['MCCMXXXII','MDCCCXXXII','MDCCXXXII'],'MDCCCXXXII')],'1000 + 500 + 300 + 30 + 2 = 1832.',{clue:'Szukana osoba ma ponad 170 cm wzrostu.'}),
+ promptQ('Policz dni w kalendarzu.','Wakacje trwały od 27 czerwca do 31 sierpnia włącznie. Pobyt u kuzynki trwał od 25 lipca do 20 sierpnia włącznie. W obu przypadkach policz także pierwszy i ostatni dzień.',[num('Dni wakacji',66),num('Dni u kuzynki',27)],'Wakacje to 4 + 31 + 31 = 66 dni. U kuzynki to 7 + 20 = 27 dni.',{clue:'Szukana osoba urodziła się przed 1990 rokiem.',hint:'Gdy liczysz wszystkie dni pobytu, wliczasz również dzień przyjazdu.'}),
+ promptQ('Czy 50 zł wystarczy na karmę?','Kot zjada cztery porcje po 60 g dziennie przez 10 dni. Opakowanie 80 dag kosztuje 16 zł.',[num('Liczba potrzebnych opakowań',3),choice(['Tak','Nie'],'Tak')],'4 · 60 g · 10 = 2400 g. To trzy opakowania po 800 g, czyli 48 zł.',{labels:['','Czy wystarczy 50 zł?'],clue:'Poszukiwana osoba jest kobietą.'}),
+ promptQ('Sprawdź oba zdania.','',[choice(['Prawda','Fałsz'],'Fałsz'),choice(['Prawda','Fałsz'],'Fałsz')],'660 066 660 to 660 milionów, 66 tysięcy i 660. Od poniedziałku 9:26 do wtorku 14:13 upływa 28 godz. 47 min.',{labels:['660 066 660 to sześć milionów sześćdziesiąt sześć tysięcy sześćset sześćdziesiąt.','Od poniedziałku 9:26 do wtorku 14:13 upływa 28 godz. 50 min.'],clue:'Imię i nazwisko zaczynają się tą samą literą.'}),
+ promptQ('Kto uszkodził zabytkowy zegar?','Porównaj wskazówki z listą osób.',[choice(people.rows.map(r=>r[0]),'Nina Nos')],'Wszystkie ślady pasują do Niny Nos. Jest bibliotekarką, ma 180 cm wzrostu i urodziła się w 1975 roku.',{table:people,allClues:true})
+ ];return qs.map((q,i)=>({...q,topic:['axis','roman','calendar','mass','numbers','detective'][i]}));
+}
+const themeNames={...topics,detective:'Zagadka detektywistyczna'};
+
+const app=document.getElementById('app'),dialog=document.getElementById('leave');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iconPaths={exam:'<path d="M7 4h3a2 2 0 0 1 4 0h3a2 2 0 0 1 2 2v14H5V6a2 2 0 0 1 2-2z"/><path d="m8 10 1.4 1.5L12 8.8M14 11h2M8 16h8"/>',train:'<path d="m4 18-1 4 4-1L20 8l-3-3L4 18zm10-10 3 3M4 18l3 3M17 5l1.5-1.5a2 2 0 0 1 3 3L20 8"/>',glass:'<circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7.5 8.5q1-2 3-2"/>',case:'<rect x="2.5" y="7" width="19" height="14" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M7 8v12m10-12v12"/>'};
+function icon(name){return '<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">'+iconPaths[name]+'</svg></span>'}
+const cfg={mode:'exam',count:25,topics:new Set(Object.keys(topics))};
+let game=null,screen='home';
+const installationId = /\/apps\/(a_[a-f0-9]{24})(?:\/index\.html|\/?)$/.exec(location.pathname)?.[1];
+const resumeKey = 'eduhub:resume:' + (installationId || 'klasowka-w-swiecie-liczb');
+const modeNames = {exam:'Próbna klasówka',train:'Trening',mystery:'Tajemnica zegara',trip:'Rodzinna wycieczka',retry:'Dogrywka'};
+let savedLesson = null, diskCopy = null, storageOK = true;
+
+function validField(field) {
+ if (!field || typeof field.value !== 'string') return false;
+ if (['choice','tokens'].includes(field.kind)) return Array.isArray(field.options) && field.options.every(v=>typeof v==='string');
+ return ['number','roman','axis','setclock'].includes(field.kind);
+}
+function validQuestion(q) {
+ return q && Object.hasOwn(themeNames,q.topic) && typeof q.title==='string' &&
+  Array.isArray(q.fields) && q.fields.length>0 && q.fields.every(validField) &&
+  (!q.table || (Array.isArray(q.table.headers) && Array.isArray(q.table.rows) && q.table.rows.every(Array.isArray))) &&
+  (!q.axis || (q.axis.labels && q.axis.marks && (q.axis.count===undefined || (Number.isInteger(q.axis.count) && q.axis.count>0 && q.axis.count<=30))));
+}
+function validDraft(field, value) {
+ if (field.kind==='tokens') return Array.isArray(value) && value.every(i=>Number.isInteger(i) && i>=0 && i<field.options.length);
+ if (field.kind==='setclock') return value && ['h','m'].includes(value.hand) &&
+  (value.h===null || (Number.isInteger(value.h) && value.h>=1 && value.h<=12)) &&
+  (value.m===null || (Number.isInteger(value.m) && value.m>=0 && value.m<60));
+ return typeof value==='string';
+}
+function decodeLesson(raw) {
+ if (!raw) return null;
+ try {
+  const record=JSON.parse(raw), g=record.game, e=g.entry;
+  if (record.schema!==1 || !['play','report'].includes(record.screen) || !Object.hasOwn(modeNames,g.kind) ||
+      !Array.isArray(g.qs) || !g.qs.length || !g.qs.every(validQuestion) ||
+      !Number.isInteger(g.index) || g.index<0 || g.index>=g.qs.length) return null;
+  const fields=g.qs[g.index].fields;
+  if (!Array.isArray(e.values) || e.values.length!==fields.length || !fields.every((f,i)=>validDraft(f,e.values[i])) ||
+      !Array.isArray(e.solvedFields) || !Array.isArray(e.bad) ||
+      !Number.isInteger(e.axisField) || e.axisField<0 || e.axisField>=fields.length ||
+      !Number.isInteger(e.errors) || e.errors<0 || typeof e.done!=='boolean' ||
+      !Array.isArray(g.results) || g.results.length!==g.index+Number(e.done) ||
+      !g.results.every(r=>validQuestion(r.q) && [0,1,2].includes(r.points) && Number.isInteger(r.errors)) ||
+      (record.screen==='report' && g.results.length!==g.qs.length)) return null;
+  return record;
+ } catch { return null; }
+}
+// Read before writing so an older tab, including a page restored by Android,
+// cannot roll back a newer answer or bring a completed round back into play.
+function syncLesson() {
+ try {
+  const raw=localStorage.getItem(resumeKey);
+  if (raw===diskCopy) return false;
+  diskCopy=raw;
+  savedLesson=decodeLesson(raw);
+  game=null;
+  screen='home';
+  storageOK=true;
+  return true;
+ } catch { storageOK=false; return false; }
+}
+function saveLesson() {
+ if (screen==='home' || !game || syncLesson()) return;
+ const record={schema:1,screen,game};
+ savedLesson=record;
+ try {
+  const raw=JSON.stringify(record);
+  if (raw!==diskCopy) localStorage.setItem(resumeKey,raw);
+  diskCopy=raw;
+  storageOK=true;
+ } catch { storageOK=false; }
+}
+function resumeLesson() {
+ syncLesson();
+ if (!savedLesson) return false;
+ game=savedLesson.game;
+ screen=savedLesson.screen;
+ return true;
+}
+function resumeCard() {
+ if (!savedLesson) return '';
+ const g=savedLesson.game,finished=savedLesson.screen==='report';
+ const detail=finished?'Ukończona runda':'Zadanie '+(g.index+1)+' z '+g.qs.length;
+ return '<section class="settings setting-row"><div><h2>'+modeNames[g.kind]+'</h2><p class="note">'+detail+' · '+g.results.reduce((sum,r)=>sum+r.points,0)+' pkt</p></div><button class="primary" data-act="resume">'+(finished?'Zobacz ostatni wynik':'Przywróć lekcję')+'</button></section>';
+}
+function updateSaveStatus() {
+ const note=document.getElementById('saveStatus');
+ note.hidden=storageOK;
+ if (!storageOK) note.textContent='Przeglądarka nie zapisała ostatnich zmian na urządzeniu. Aby je zachować, zostaw tę lekcję otwartą.';
+}
+
+function makeRound(){
+ const selected=cfg.mode==='exam'?Object.keys(topics):[...cfg.topics],total=cfg.count,queue=[],slots={};
+ const preferences={numbers:[1,0,2,3],axis:[3,0,1,2],compare:[0,1,2],length:[1,5,3,2,4,0],mass:[0,2,5,1,3,4],roman:[0,1,2,3],calendar:[0,1,2,3,4],clock:[1,3,2,4,0],money:[0,1,2]};
+ for(const cat of selected)slots[cat]=cfg.mode==='exam'?[...preferences[cat]]:shuffle([...preferences[cat]]);
+ function append(cat){
+  let v=slots[cat].shift();if(v===undefined){slots[cat]=shuffle(Array.from({length:variants[cat]},(_,i)=>i));v=slots[cat].shift();}
+  let q;for(let i=0;i<30;i++){q={...makers[cat](v),topic:cat};if(!queue.some(prev=>JSON.stringify([prev.title,prev.display,prev.fields,prev.axis,prev.clock])===JSON.stringify([q.title,q.display,q.fields,q.axis,q.clock])))break;}
+  queue.push(q);
+ }
+ if(cfg.mode==='exam'&&total===25){
+  const counts={numbers:3,axis:2,compare:2,length:3,mass:3,roman:2,calendar:4,clock:4,money:2};
+  // Keep both readings of a clock available in the full test, varying one clock slot.
+  slots.clock[3]=pick([0,4]);
+  for(let row=0;row<4;row++)for(const cat of shuffle(selected.slice()))if(counts[cat]>row)append(cat);
+ }else{while(queue.length<total){for(const cat of shuffle(selected.slice())){if(queue.length===total)break;append(cat);}}}
+ return queue;
+}
+function start(kind,qs){game={kind,qs,index:0,results:[]};screen='play';resetAnswer();paint(true)}
+function resetAnswer(){
+ const q=current();game.entry={values:q.fields.map(f=>f.kind==='tokens'?[]:f.kind==='setclock'?{h:null,m:null,hand:'h'}:''),axisField:0,lastAttempt:null,bad:[],solvedFields:[],errors:0,notice:'',hint:false,done:false,shown:false,points:0};
+}
+function current(){return game.qs[game.index]}
+function levelName(){return modeNames[game.kind]}
+function homeView(){
+ const train=cfg.mode==='train',all=Object.keys(topics);
+ const modeBtn=(id,title,desc,ic)=>'<button class="mode" data-act="mode" data-key="'+id+'" aria-pressed="'+(cfg.mode===id)+'">'+icon(ic)+'<span><strong>'+title+'</strong><small>'+desc+'</small></span><i class="indicator" aria-hidden="true"></i></button>';
+ return '<section class="hero"><div class="hero-copy"><div class="kicker">Matematyka &nbsp;/&nbsp; Dział II</div><h1>W świecie <em>liczb</em></h1><p>Wsiądź do pociągu i zbieraj punkty na kolejnych stacjach matematycznej trasy.</p></div><canvas class="landscape" aria-hidden="true"></canvas></section>'+
+ resumeCard()+'<section class="settings"><h2>Wybierz trasę</h2><div class="modes">'+modeBtn('exam','Próbna klasówka','Zadania z całego działu','exam')+modeBtn('train','Trening','Wybrane tematy i podpowiedzi','train')+'</div>'+
+ (train?'<div class="topics"><p>Dotknij tematu, aby ćwiczyć tylko jego zadania. Możesz potem dodać kolejne tematy.</p><div class="options"><button class="topicchip" data-act="all" aria-pressed="'+(cfg.topics.size===all.length)+'">Wszystkie tematy</button>'+all.map(k=>'<button class="topicchip" data-act="topic" data-key="'+k+'" aria-pressed="'+cfg.topics.has(k)+'">'+topics[k]+'</button>').join('')+'</div></div>':'')+
+ '<div class="setting-row"><div class="field"><span>Liczba zadań</span><div class="ticks">'+[5,10,15,25].map(n=>'<button class="chip" data-act="count" data-key="'+n+'" aria-pressed="'+(cfg.count===n)+'">'+n+'</button>').join('')+'</div></div><button class="primary" data-act="start" '+(train&&!cfg.topics.size?'disabled':'')+'>Rozpocznij '+(train?'trening':'klasówkę')+' &nbsp; →</button></div><details class="rules"><summary>Jak liczymy punkty?</summary><p>2 pkt za odpowiedź poprawną za pierwszym razem. Po jednej lub dwóch pomyłkach możesz zdobyć 1 pkt. Po trzeciej pomyłce lub wyświetleniu rozwiązania otrzymasz 0 pkt. Trudne zadania wrócą w dogrywce.</p></details>'+
+ (cfg.mode==='exam'&&cfg.count<9?'<p class="note">W krótkiej rundzie wylosujesz 5 z 9 tematów.</p>':'')+'</section>'+
+ '<section class="questsbox"><h2>Wyzwania dodatkowe</h2><div class="quests"><button class="quest" data-act="mystery">'+icon('glass')+'<span><strong>Tajemnica zegara</strong><small>Rozwiąż 5 zagadek i wskaż sprawcę.</small></span><span class="arrow" aria-hidden="true">↗</span></button><button class="quest" data-act="trip">'+icon('case')+'<span><strong>Rodzinna wycieczka</strong><small>Policz czas, bagaż i koszty podróży.</small></span><span class="arrow" aria-hidden="true">↗</span></button></div></section>';
+}
+function drawLandscape(){
+ const el=app.querySelector('.landscape');if(!el)return;
+ const c=el.getContext('2d');if(!c)return;el.width=1080;el.height=520;c.scale(2,2);
+ const poly=(color,pts)=>{c.fillStyle=color;c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill()};
+ const circle=(color,x,y,r)=>{c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fill()};
+ const box=(color,x,y,w,h)=>{c.fillStyle=color;c.fillRect(x,y,w,h)};
+ const line=(color,width,pts)=>{c.strokeStyle=color;c.lineWidth=width;c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke()};
+ const sun='#ffcc76';circle(sun,386,81,42);
+ for(let i=0;i<28;i++){let x=(i*137+39)%539,y=(i*43+11)%125;circle('#a8c8af',x,y,i%7===0?1.4:.75)}
+ poly('#44736a',[[0,196],[73,146],[108,165],[191,76],[262,148],[300,116],[370,172],[452,68],[540,128],[550,260],[0,260]]);
+ poly('#639084',[[88,159],[191,76],[177,116],[167,110],[150,132],[144,126]]);
+ poly('#81a493',[[390,129],[452,68],[471,83],[458,81],[449,91],[444,85],[431,104],[428,99]]);
+ poly('#2d625b',[[0,199],[68,183],[146,151],[228,178],[287,135],[344,153],[415,122],[540,171],[540,260],[0,260]]);
+ const pine=(x,y,s,col)=>{poly(col,[[x,y-22*s],[x-5*s,y-11*s],[x-2.7*s,y-11*s],[x-7*s,y-4*s],[x-4*s,y-4*s],[x-9*s,y+3*s],[x+9*s,y+3*s],[x+4*s,y-4*s],[x+7*s,y-4*s],[x+2.7*s,y-11*s],[x+5*s,y-11*s]]);box(col,x-1.2*s,y,2.4*s,9*s)};
+ for(let i=0;i<31;i++)pine((i*37)%548,163+Math.cos(i*.8)*9,(i%4+4)/11,'#2c5e56');
+ poly('#214e4e',[[0,206],[97,194],[187,199],[260,181],[343,193],[466,157],[548,169],[548,260],[0,260]]);
+ // A railway viaduct, its open arches show the valley behind it.
+ box('#adc1a6',70,173,490,6);box('#44645c',70,179,490,5);
+ for(let x=70;x<550;x+=54){c.fillStyle='#56766b';c.beginPath();c.moveTo(x,182);c.lineTo(x+54,182);c.lineTo(x+54,238);c.lineTo(x+49,238);c.lineTo(x+49,211);c.bezierCurveTo(x+49,185,x+6,185,x+6,211);c.lineTo(x+6,238);c.lineTo(x,238);c.fill()}
+ box('#d4af6f',68,170,480,2);
+ // Vintage passenger locomotive with two windowed carriages.
+ for(const x of [182,237]){box('#f2c675',x,150,48,15);box('#efb16a',x-2,147,52,3);box('#aa6951',x,162,48,4);for(let j=0;j<5;j++)box('#376066',x+3+j*9,152,6,7);for(const k of [8,38]){circle('#132f33',x+k,166,4);circle('#aebaaa',x+k,166,1.5)}box('#869f8e',x+48,161,7,2)}
+ box('#eaa960',294,146,16,19);box('#ffd287',292,143,20,4);box('#32565c',298,149,8,8);box('#d98553',310,152,24,12);box('#d69a5d',324,144,5,9);box('#f7bf73',322,142,9,3);poly('#f5c979',[[330,158],[343,166],[331,166]]);for(const x of [301,313,325]){circle('#173a3c',x,166,4.2);circle('#dfb870',x,166,1.7)}
+ for(let i=0;i<6;i++)circle('rgba(211,226,202,'+(0.34-i*.045)+')',324-i*9,138-i*3,2.8+i*1.05);
+ poly('#173f40',[[0,210],[86,208],[159,229],[245,221],[322,232],[397,210],[481,217],[550,180],[550,260],[0,260]]);
+ for(let i=0;i<16;i++)pine(400+i*12,238-Math.sin(i*.6)*8,(i%5+6)/8,'#133b3d');
+ const gradient=c.createLinearGradient(0,0,93,0);gradient.addColorStop(0,'#133f41');gradient.addColorStop(1,'rgba(19,63,65,0)');box(gradient,0,0,96,260);
+}
+function tableHtml(t){return '<div class="tablewrap"><table><thead><tr>'+t.headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+t.rows.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function axisHtml(q,editable=false){
+ const b=q.axis,count=b.count||8,e=game.entry,idx=q.multiAxis?e.axisField:0,sel=e.values[idx];return '<div class="board axis" role="group" aria-label="Oś liczbowa"><div class="axis-body" style="grid-template-columns:repeat('+count+',1fr)">'+Array.from({length:count},(_,i)=>{
+ let mark=q.multiAxis?q.fields.filter((f,k)=>e.values[k]===String(i)).map(f=>f.letter).join(''):b.marks[i]||'',lab=b.labels[i]||'',on=editable&&String(i)===sel;const tag=editable?'button':'span',cls=(on?' on':'')+(mark?' point':'')+(on?fieldClass(idx):'');return '<'+tag+' class="tick'+cls+'" '+(editable?'data-act="mark" data-i="'+i+'" aria-label="Kreska '+(i+1)+(lab?', podpis '+lab:'')+'" aria-pressed="'+on+'" '+(locked(idx)?'disabled':''):'')+'><b>'+esc(q.multiAxis?mark:on?'B':mark)+'</b><i></i><small>'+esc(lab)+'</small></'+tag+'>';}).join('')+'</div></div>';
+}
+function clockHtml(h,m,edit){
+ const p=(deg,r)=>[(100+r*Math.sin(deg*Math.PI/180)).toFixed(2),(100-r*Math.cos(deg*Math.PI/180)).toFixed(2)];
+ const hand=(value,len,width,col)=>{let [x,y]=p(value,len);return '<line x1="100" y1="100" x2="'+x+'" y2="'+y+'" stroke="'+col+'" stroke-width="'+width+'" stroke-linecap="round"/>'};
+ let face='';for(let i=0;i<60;i++){const [x,y]=p(i*6,83),[a,b]=p(i*6,i%5===0?76:80);face+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="#637c6f" stroke-width="'+(i%5===0?2:.8)+'"/>';}
+ for(let i=1;i<=12;i++){let [x,y]=p(i*30,62);face+='<text text-anchor="middle" dominant-baseline="central" font-family="system-ui" font-size="15" font-weight="700" fill="#20433f" x="'+x+'" y="'+y+'">'+i+'</text>';}
+ let buttons='';if(edit&&!locked(0)){for(let i=1;i<=12;i++){let [x,y]=p(i*30,66);buttons+='<circle cx="'+x+'" cy="'+y+'" r="16" fill="transparent" tabindex="0" role="button" data-act="hand" data-i="'+i+'" aria-label="'+(game.entry.values[0].hand==='h'?'Godzina '+i:'Minuty '+(i%12*5))+'"/>';}}
+ return '<svg class="clockcanvas" viewBox="0 0 200 200" role="'+(edit?'group':'img')+'" aria-label="Zegar analogowy"><circle cx="100" cy="100" r="92" fill="#fffaeb" stroke="#26675d" stroke-width="7"/>'+face+(h!==null?hand((h%12+(m??0)/60)*30,40,7,'#193f40'):'')+(m!==null?hand(m*6,60,4,'#ac4828'):'')+'<circle cx="100" cy="100" r="5" fill="#d99b48"/>'+buttons+'</svg>';
+}
+function locked(i){return game.entry.done||game.entry.solvedFields.includes(i)}
+function fieldClass(i){const e=game.entry;if(e.shown&&!e.solvedFields.includes(i))return ' solution';if(e.solvedFields.includes(i))return ' valid';return e.bad.includes(i)?' invalid':''}
+function readValue(f,i){
+ const val=game.entry.values[i];
+ if(f.kind==='tokens')return val.map(k=>f.options[k]).join(f.sep||' ');
+ if(f.kind==='setclock')return val.h===null||val.m===null?'':val.h+':'+pad(val.m);
+ const s=String(val).trim();if(f.kind==='number'){if(!s)return '';if(!/^[0-9\s]+$/.test(s))return '!';return String(Number(s.replace(/\s/g,'')));}
+ return f.kind==='roman'?s.toUpperCase():s;
+}
+function fieldHtml(q,f,i){
+ const e=game.entry,cl=fieldClass(i),stop=locked(i),disabled=stop?' disabled':'',label=q.labels?.[i]||f.label||'',val=e.values[i];
+ if(f.kind==='choice')return '<div class="answerblock" role="group" aria-label="'+esc(label||'Wybór odpowiedzi')+'">'+(label?'<p class="intro">'+esc(label)+'</p>':'')+'<div class="options">'+f.options.map((opt,j)=>'<button class="option'+(val===opt?cl:'')+'" data-act="choice" data-i="'+i+'" data-j="'+j+'" aria-pressed="'+(val===opt)+'"'+disabled+'>'+esc(opt)+'</button>').join('')+'</div></div>';
+ if(f.kind==='tokens')return '<div class="answerblock"><p class="intro">'+esc(f.label)+'</p><div class="picked'+cl+'">'+(val.length?val.map((idx,k)=>'<button aria-label="Usuń: '+esc(f.options[idx])+'" class="word" data-act="remove" data-i="'+i+'" data-j="'+k+'"'+disabled+'>'+esc(f.options[idx])+'</button>').join(''):'<span class="muted">Twoja kolejność…</span>')+'</div><div class="tokens">'+f.options.map((opt,j)=>'<button class="word" data-act="add" data-i="'+i+'" data-j="'+j+'" '+(stop||val.includes(j)?'disabled':'')+'>'+esc(opt)+'</button>').join('')+'</div></div>';
+ if(f.kind==='axis')return '<p class="intro">'+esc(f.label)+'</p>'+axisHtml(q,true);
+ if(f.kind==='setclock')return '<p class="intro">'+esc(f.label)+'</p><div class="board'+cl+'">'+clockHtml(val.h,val.m,true)+'<div class="row clocktabs">'+[['h','Godziny'],['m','Minuty']].map(([k,t])=>'<button data-act="clocktab" data-key="'+k+'" class="tab" aria-pressed="'+(val.hand===k)+'"'+disabled+'>'+t+'</button>').join('')+'</div><p class="note" style="text-align:center">Ustawienie: <strong>'+(val.h??'–')+':'+(val.m===null?'––':pad(val.m))+'</strong></p></div>';
+ return '<label>'+esc(label)+'<input class="'+(q.fields.length>1?'short':'')+cl+'" data-input="'+i+'" inputmode="'+(f.kind==='number'?'numeric':'text')+'" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="32" value="'+esc(val)+'" '+(stop?'readonly':'')+'></label>';
+}
+function allFields(q){
+ if(q.multiAxis){
+  const e=game.entry;
+  return '<div class="answerblock"><p class="intro">Wybierz punkt i dotknij kreski na osi.</p><div class="options">'+q.fields.map((f,i)=>'<button class="tab'+fieldClass(i)+'" data-act="axisfield" data-i="'+i+'" aria-pressed="'+(e.axisField===i)+'" '+(locked(i)?'disabled':'')+'>Punkt '+f.letter+'</button>').join('')+'</div>'+axisHtml(q,true)+'</div>';
+ }
+ let html='',inGroup=false;
+ q.fields.forEach((f,i)=>{const input=['number','roman'].includes(f.kind);if(input&&!inGroup){html+='<div class="answerblock inputs">';inGroup=true;}else if(!input&&inGroup){html+='</div>';inGroup=false;}html+=fieldHtml(q,f,i);});
+ return html+(inGroup?'</div>':'');
+}
+function gameView(){
+ const q=current(),e=game.entry,results=game.results,max=game.qs.length,completed=game.index+(e.done?1:0),score=results.reduce((n,r)=>n+r.points,0);
+ const clues=q.allClues?mystery().filter(x=>x.clue).map(x=>x.clue):[];
+ const hint=q.hint||hints[q.topic]||'Sprawdź wskazówki po kolei.';
+ const message=e.done?'<div role="status" class="feedback '+(e.shown?'shown':'good')+'"><b>'+(e.shown?'Rozwiązanie · 0 pkt':e.errors?'Poprawione! +'+e.points+' pkt':'Dobra odpowiedź! +2 pkt')+'</b>'+esc(q.explain)+(q.clue?'<br><b>Wskazówka do śledztwa</b>'+esc(q.clue):'')+'</div>':e.notice?'<div role="status" class="feedback '+(e.bad.length?'bad':'shown')+'">'+esc(e.notice)+'</div>':'';
+ return '<section class="playtop"><div class="row"><button class="back" data-act="home">← Początek</button><span class="pill">'+esc(levelName())+'</span></div><div class="railtrack"><span class="engine" aria-hidden="true" style="left:calc(14px + (100% - 28px) * '+completed/max+')">🚂</span><div class="track" role="progressbar" aria-label="Ukończone zadania" aria-valuemin="0" aria-valuemax="'+max+'" aria-valuenow="'+completed+'"><i style="width:'+100*completed/max+'%"></i></div></div><div class="stats"><strong>Zadanie '+(game.index+1)+' z '+max+'</strong><span>'+score+' pkt &nbsp;·&nbsp; Błędy w zadaniu: '+e.errors+'</span></div></section>'+
+ '<section class="sheet"><div class="section-kicker">'+esc(themeNames[q.topic])+'</div><h1>'+esc(q.title)+'</h1>'+(q.display?'<div class="stimulus">'+esc(q.display)+'</div>':'')+(clues.length?'<ul class="intro">'+clues.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>':'')+
+ (q.table?tableHtml(q.table):'')+(q.axis&&q.fields[0].kind!=='axis'?axisHtml(q):'')+(q.clock&&!q.clock.edit?'<div class="board">'+clockHtml(q.clock.h,q.clock.m,false)+'</div>':'')+allFields(q)+(e.hint&&!e.done?'<p class="hint">'+esc(hint)+'</p>':'')+message+
+ '<div class="actions">'+(e.done?'<button class="primary" data-act="next">'+(game.index===max-1?'Zobacz wynik':'Następne zadanie')+' &nbsp; →</button>':'<button class="primary" data-act="check">Sprawdź</button>'+(game.kind!=='exam'?'<button class="outline" data-act="hint" aria-pressed="'+e.hint+'">Podpowiedź</button>':'')+'<button class="quiet" data-act="reveal">Pokaż rozwiązanie</button>')+'</div></section>';
+}
+function reportView(){
+ const rs=game.results,points=rs.reduce((s,r)=>s+r.points,0),max=rs.length*2,hard=rs.filter(r=>r.errors||r.shown);
+ let groups={};for(const {q,points} of rs){const g=groups[q.topic]??={n:0,p:0};g.n++;g.p+=points}
+ return '<section class="report"><div class="section-kicker">'+esc(levelName())+' · Wynik</div><h1>'+(hard.length?'Trasa ukończona!':'Wszystkie stacje zdobyte!')+'</h1><div class="bigscore">'+points+' / '+max+' <span style="font:600 16px system-ui">pkt</span></div><p class="intro">'+Math.round(100*points/max)+'% punktów · Za pierwszym razem: '+rs.filter(r=>!r.shown&&!r.errors).length+' z '+rs.length+'.</p><div class="actions">'+(hard.length?'<button class="primary" data-act="retry">Powtórz trudne zadania ('+hard.length+')</button>':'')+'<button class="'+(hard.length?'outline':'primary')+'" data-act="home">Wybierz nową trasę</button></div><h2>Wynik według tematów</h2>'+Object.entries(groups).map(([k,g])=>'<div class="rep-line"><span>'+esc(themeNames[k])+'</span><div class="meter"><i style="width:'+g.p*50/g.n+'%"></i></div><strong>'+g.p+'/'+g.n*2+'</strong></div>').join('')+
+ '<details><summary>Przejrzyj zadania ('+rs.length+')</summary>'+rs.map((r,i)=>'<div class="reviewline"><strong>'+(i+1)+'. '+esc(r.q.title)+' · '+r.points+'/2 pkt</strong>'+(r.q.display?'<span>'+esc(r.q.display)+'</span>':'')+'<span>'+esc(r.q.explain)+'</span></div>').join('')+'</details></section>';
+}
+function paint(top=false,focusAction=''){
+ saveLesson();
+ updateSaveStatus();
+ app.innerHTML=screen==='home'?homeView():screen==='play'?gameView():reportView();
+ if(screen==='home')drawLandscape();if(top){window.scrollTo(0,0);const heading=app.querySelector('h1');heading.tabIndex=-1;heading.focus({preventScroll:true});}
+ else if(focusAction)app.querySelector('[data-act="'+focusAction+'"]')?.focus({preventScroll:true});
+}
+function check(){
+ let e=game.entry,q=current();if(e.done)return;
+ const values=q.fields.map(readValue);if(values.some(v=>v==='')){
+ e.notice='Uzupełnij wszystkie pola odpowiedzi.';paint();app.querySelector('[data-input="'+values.indexOf('')+'"]')?.focus();return;
+ }
+ const signature=JSON.stringify(values);
+ if(signature===e.lastAttempt){e.notice='Zmień odpowiedź przed kolejnym sprawdzeniem.';paint();return;}
+ e.lastAttempt=signature;
+ e.bad=[];e.solvedFields=[];values.forEach((v,i)=>(v===q.fields[i].value?e.solvedFields:e.bad).push(i));
+ if(!e.bad.length){finish(false);return;}if(q.multiAxis)e.axisField=e.bad[0];
+ e.errors++;e.notice=e.solvedFields.length?'Część odpowiedzi jest już poprawna. Popraw zaznaczone pola.':'Jeszcze raz. Popraw zaznaczoną odpowiedź i sprawdź ponownie.';paint();
+ const input=app.querySelector('[data-input="'+e.bad[0]+'"]');if(input){input.focus();input.select()}
+}
+function finish(shown){
+ const e=game.entry,q=current();if(e.done)return;
+ if(shown){q.fields.forEach((f,i)=>{
+ if(f.kind==='tokens'){let used=[];for(const s of f.value.split(f.sep||' ')){used.push(f.options.findIndex((x,j)=>s===x&&!used.includes(j)))}e.values[i]=used;}
+ else if(f.kind==='setclock'){const [h,m]=f.value.split(':').map(Number);e.values[i]={h,m,hand:'h'};}
+ else e.values[i]=f.value;
+ });}
+ e.done=true;e.shown=shown;e.points=shown||e.errors>2?0:e.errors?1:2;
+ game.results.push({q,errors:e.errors,shown,points:e.points});paint(false,'next');
+}
+const newRoundDialog=document.getElementById('replaceRound');
+let pendingStart=null;
+function beginFromHome(action){
+ if(action==='start')start(cfg.mode,makeRound());
+ else start(action,action==='trip'?trip():mystery());
+}
+function onAction(target){
+ const a=target.dataset.act,k=target.dataset.key,i=Number(target.dataset.i),j=Number(target.dataset.j);
+ if(a==='home'){if(screen==='play'){dialog.showModal();return;}screen='home';game=null;paint(true);return}
+ if(a==='stay'){dialog.close();return}if(a==='leave'){dialog.close();game=null;screen='home';paint(true);return}
+ if(screen==='home'){
+ if(a==='resume'){resumeLesson();paint(true);return}
+ if(a==='cancelNew'){pendingStart=null;newRoundDialog.close();return}
+ if(a==='confirmNew'){
+  const action=pendingStart;
+  pendingStart=null;newRoundDialog.close();
+  if(!action || syncLesson()){paint(true);return}
+  beginFromHome(action);return;
+ }
+ if(['start','mystery','trip'].includes(a)){
+  if(a==='start' && cfg.mode==='train' && !cfg.topics.size)return;
+  if(syncLesson()){paint(true);return}
+  if(savedLesson?.screen==='play'){pendingStart=a;newRoundDialog.showModal();return}
+  beginFromHome(a);return;
+ }
+ if(a==='mode')cfg.mode=k;if(a==='count')cfg.count=Number(k);
+ if(a==='all')cfg.topics=new Set(Object.keys(topics));
+ if(a==='topic'){if(cfg.topics.size===Object.keys(topics).length)cfg.topics=new Set([k]);else if(cfg.topics.has(k))cfg.topics.delete(k);else cfg.topics.add(k);}
+ paint();app.querySelector('[data-act="'+a+'"]'+(k?'[data-key="'+k+'"]':''))?.focus({preventScroll:true});return;
+ }
+ if(a==='retry'&&screen==='report'){const qs=game.results.filter(r=>r.errors||r.shown).map(r=>r.q);if(qs.length)start('retry',qs);return}
+ if(screen!=='play')return;
+ const e=game.entry,q=current();if(a==='next'&&e.done){if(game.index+1===game.qs.length){screen='report';paint(true)}else{game.index++;resetAnswer();paint(true)}return}
+ if(e.done)return;if(a==='check'){check();return}if(a==='reveal'){finish(true);return}
+ if(a==='hint'){e.hint=!e.hint;paint(false,'hint');return}
+ if(a==='axisfield'){if(!locked(i)){e.axisField=i;paint();}return}
+ const active=a==='mark'?e.axisField:a==='hand'||Number.isNaN(i)?0:i;
+ if(locked(active))return;
+ if(a==='choice')e.values[i]=q.fields[i].options[j];
+ if(a==='add'&&!e.values[i].includes(j))e.values[i].push(j);
+ if(a==='remove')e.values[i].splice(j,1);
+ if(a==='mark'){
+  e.values[active]=String(i);
+  if(q.multiAxis){const next=e.values.findIndex((v,j)=>v===''&&!locked(j));if(next>=0)e.axisField=next;}
+ }
+ if(a==='clocktab'){e.values[0].hand=k;paint();return}
+ if(a==='hand'){const v=e.values[0];if(v.hand==='h'){v.h=i;v.hand='m'}else v.m=i%12*5;}
+ e.bad=e.bad.filter(id=>id!==active);e.notice='';paint();
+}
+document.addEventListener('click',ev=>{const target=ev.target.closest('[data-act]');if(target){ev.preventDefault();onAction(target)}});
+app.addEventListener('input',ev=>{const t=ev.target;if(t.dataset.input!==undefined&&screen==='play'&&!locked(+t.dataset.input)){game.entry.values[+t.dataset.input]=t.value;t.classList.remove('invalid');saveLesson();if(screen==='home')paint(true);else updateSaveStatus();}});
+app.addEventListener('keydown',ev=>{
+ if(ev.key==='Enter'&&ev.target.dataset.input!==undefined){ev.preventDefault();check();return}
+ const el=ev.target.closest('circle[data-act="hand"]');if(el&&['Enter',' '].includes(ev.key)){ev.preventDefault();onAction(el);}
+});
+function refreshAfterNavigation(){
+ if(syncLesson()){
+  pendingStart=null;
+  if(newRoundDialog.open)newRoundDialog.close();
+  if(dialog.open)dialog.close();
+  paint(true);
+ }
+}
+window.addEventListener('storage',ev=>{if(ev.key===null || ev.key===resumeKey)refreshAfterNavigation()});
+window.addEventListener('pageshow',refreshAfterNavigation);
+syncLesson();
+if(location.hash==='#przywroc-lekcje')resumeLesson();
+paint();
+</script></body></html>
