@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "tkieron/EduHub",
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-12-01",
   "apps": [
     {
       "id": "okiem-badacza",
@@ -98,7 +98,18 @@
       "html": "catalog/apps/klasowka-w-swiecie-liczb/1.1.0/index.html",
       "sha256": "57b15f45f0c3e0cc6ac2f9a7e043ca8a6f60b2c4f1a0f8ad08aaac1bca0fc9a3",
       "sizeBytes": 64309
+    },
+    {
+      "id": "dlaczego-woda-jest-wyjatkowa",
+      "name": "Dlaczego woda jest wyjątkowa?",
+      "version": "1.1",
+      "grade": "4",
+      "subject": "Przyroda",
+      "icon": "💧",
+      "description": "48 zadań, próbna kartkówka, trening, dogrywka błędów i powtórka audio z polskim lektorem (3 min 13 s).",
+      "html": "catalog/apps/dlaczego-woda-jest-wyjatkowa/1.1/index.html",
+      "sha256": "b6e31e15b481fba444a947c9eaa775874e37b1585439571bda922509000da277",
+      "sizeBytes": 4200840
     }
   ]
 }
-
