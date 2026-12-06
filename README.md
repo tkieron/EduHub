@@ -1,6 +1,6 @@
-# EduHub v0.8
+# EduHub v0.9
 
-Przeglądarkowa biblioteka szkolnych, jednoplikowych aplikacji HTML. Hosting na GitHub Pages udostępnia wyłącznie samą powłokę PWA; zaimportowane HTML-e, postępy i klucz Groq są przechowywane lokalnie w urządzeniu użytkownika.
+Przeglądarkowa biblioteka szkolnych, jednoplikowych aplikacji HTML. GitHub Pages udostępnia EduHub i katalog lekcji. Zainstalowane lekcje, postępy i klucz Groq są przechowywane na urządzeniu.
 
 ## Instalacja
 
@@ -9,6 +9,33 @@ Otwórz https://tkieron.github.io/EduHub/ w Chrome na Androidzie → ⋮ → „
 ## Nawigacja
 
 **Klasa → przedmiot → aplikacje.** Gdy jest tylko jedna klasa, EduHub automatycznie przechodzi do listy przedmiotów. Dodatkowo wspieramy klasę „Bez klasy”, aby starsze pliki bez metadanych nie znikały. Klasy można poprawić ikoną ✎ przy aplikacji.
+
+## Wznawianie lekcji i przycisk Wstecz
+
+EduHub zapisuje rozpoczętą rundę na tym urządzeniu. Na ekranie biblioteki przycisk **Przywróć lekcję** pokazuje nazwę lekcji i numer zadania. Można mieć kilka rozpoczętych lekcji. „Wstecz” podczas nauki pozwala zostać w zadaniu lub wrócić do EduHuba. W bibliotece aplikacja prosi o potwierdzenie wyjścia.
+
+Osiem lekcji z katalogu jest obsługiwanych także po aktualizacji samej powłoki. Starsze wersje lekcji z własnym zapisem mogą przekazać istniejącą rundę do EduHuba. Postęp przechowywany dawniej wyłącznie w zamkniętej stronie można zapisywać od następnego uruchomienia lekcji z nową powłoką.
+
+Nowa lekcja po zbudowaniu pierwszego ekranu rejestruje dwie metody. Poniższy przykład zakłada, że `runda` i `wyswietlZadanie()` należą do lekcji.
+
+```js
+window.EduHub?.registerLesson({
+  capture() {
+    if (!runda) return null;
+    if (runda.ukonczona) return {phase: 'done'};
+    return {
+      phase: 'play', position: runda.indeks + 1,
+      total: runda.pytania.length, data: runda
+    };
+  },
+  restore(zapis) {
+    runda = zapis;
+    wyswietlZadanie();
+  }
+});
+```
+
+`data` zawiera dane JSON potrzebne do odtworzenia rundy, w tym wylosowane pytania, punkty i odpowiedź w trakcie wpisywania. EduHub obsługuje zapis po interakcjach, zmianach widoku i ukryciu strony. Przy zmianie stanu bez aktualizacji widoku lekcja może wywołać `window.EduHub?.saveLesson()`. Stan mikrofonu, dane logowania i konfigurację AI należy trzymać poza rundą.
 
 ## Konwencja metadanych nowej aplikacji
 
@@ -38,7 +65,7 @@ Wirtualny serwer Service Workera wstrzykuje obiekt `window.EduHub` przed skrypta
 
 ## Aktualizacje i kopie
 
-Przycisk ↻ podmienia HTML przy zachowaniu identyfikatora aplikacji (a przez to adresu w EduHub), zaś ✎ zmienia klasę, przedmiot i nazwę. Eksport/import kopii przenosi zaimportowane pliki, **bez** klucza Groq i bez wyników przechowywanych w localStorage.
+W starszych aplikacjach dodanych ręcznie przycisk ↻ podmienia HTML przy zachowaniu identyfikatora aplikacji (a przez to adresu w EduHub), zaś ✎ zmienia klasę, przedmiot i nazwę. Eksport/import kopii przenosi zaimportowane pliki, **bez** klucza Groq i bez wyników przechowywanych w localStorage.
 
 ## Bezpieczeństwo i kompatybilność
 
@@ -98,7 +125,7 @@ Stałe `id` w JSON identyfikuje aplikację między wydaniami. EduHub dopasowuje 
 
 **Bezpieczeństwo**: instaluj tylko zaufany, publicznie audytowalny kod. Zaimportowane aplikacje uruchamiają się na tej samej domenie i mają techniczny dostęp do wspólnego klucza Groq; jest to kompromis projektu bez backendu. SHA-256 chroni przed przypadkową niezgodnością pliku z manifestem, ale nie gwarantuje uczciwości autora katalogu. 
 
-## EduHub v0.8 — porządek w katalogu
+## EduHub v0.9 — porządek w katalogu
 
 W **📚 Katalogu aplikacji** najpierw wyświetlane są wyłącznie aplikacje, których jeszcze nie zainstalowano, oraz **dostępne aktualizacje** już zainstalowanych aplikacji. Aktualizacje pozostają na widoku, ponieważ wymagają działania rodzica lub ucznia.
 
