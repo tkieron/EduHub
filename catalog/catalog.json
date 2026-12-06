@@ -30,14 +30,14 @@
     {
       "id": "english-quest-together4-unit2",
       "name": "Together 4 – Rozdział 2",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "grade": "4",
       "subject": "Język angielski",
       "icon": "🇬🇧",
       "description": "Gra i próbna klasówka: ubrania, cechy osób, czasownik be, godziny, czytanie i słuchanie. Przymierzalnia, ruchomy zegar, dogrywka błędów i zapis postępów.",
-      "html": "catalog/apps/english-quest-together4-unit2/1.0.1/index.html",
-      "sha256": "2028b767fe42c8106c251f9374e40ac8937956c6178113fc63a0308b72780155",
-      "sizeBytes": 305926
+      "html": "catalog/apps/english-quest-together4-unit2/1.0.2/index.html",
+      "sha256": "40f389478f92b0790bff3a56685629bc0ebbfba08dd8990a00bad356a368e1c1",
+      "sizeBytes": 311745
     },
     {
       "id": "misja-liczby-i-os",

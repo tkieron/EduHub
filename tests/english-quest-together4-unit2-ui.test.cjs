@@ -49,3 +49,44 @@ test('Popraw cały strój opens first incorrect part; subsequent question starts
 test('cold restore keeps current step and all colors',()=>{const h=fresh();part(h,'bottom','trousers','orange');const before=h.state().game.answers[0];const restored=harness(h.store,'#przywroc-lekcje');assert.deepEqual(restored.state().game.answers[0],before);assert.equal(restored.state().game.answers[0].dressStep,'bottom');restored.act('dress-next');assert.equal(restored.state().game.answers[0].dressStep,'shoe');restored.act('dress-color',{part:'shoe',color:'green'});assert.equal(restored.state().game.answers[0].draft.bottomColor,'orange');assert.equal(restored.state().game.answers[0].draft.shoeColor,'green')});
 test('legacy 1.0.0 checked save migrates and permits direct part correction',()=>{const h=fresh();part(h,'top','hoodie','purple');h.act('dress-tab',{tab:'shoe'});h.act('check');h.run('delete rec().dressStep;S.contentVersion="1.0.0";save()');const old=h.state();const restored=harness(h.store,'#przywroc-lekcje');let r=restored.state().game.answers[0];assert.equal(r.dressStep,'top');assert.equal(r.checked,true);assert.deepEqual(r.draft,old.game.answers[0].draft);assert.equal(r.firstCorrect,false);part(restored,'bottom','shorts','black');r=restored.state().game.answers[0];assert.equal(r.checked,false);assert.equal(r.draft.bottomColor,'black');assert.equal(r.firstCorrect,false);assert.deepEqual(r.firstAnswer,old.game.answers[0].firstAnswer);part(restored,'shoe','trainers','red');restored.act('check');assert.equal(restored.state().game.answers[0].solved,true);assert.equal(restored.state().xp,4)});
 test('correct and revealed clothes remain immutable through part tabs',()=>{for(const reveal of [false,true]){const h=fresh();if(reveal){h.act('dress-tab',{tab:'shoe'});h.act('check');h.act('reveal')}else{const target=h.state().game.qs[0].target;for(const key of ['top','bottom','shoe'])part(h,key,target[key],target[key+'Color']);h.act('check')}const before=h.state().game.answers[0],xp=h.state().xp;for(const key of ['top','bottom','shoe']){h.act('dress-tab',{tab:key});h.act('dress-color',{part:key,color:'orange'});h.act('dress-item',{part:key,item:key==='top'?'jacket':key==='bottom'?'skirt':'shoes'})}h.act('retry-current');h.act('check');assert.deepEqual(h.state().game.answers[0].draft,before.draft);assert.equal(h.state().game.answers[0].firstCorrect,before.firstCorrect);assert.equal(h.state().xp,xp);assert.equal(h.state().game.answers[0].revealed,reveal)}});
+
+test('current English clothing target follows each step and never the selected draft', () => {
+  const h = harness();
+  h.run('S.settings.sound=false;S.settings.motion=false;save()');
+  const outfits = JSON.parse(h.run('JSON.stringify(QUESTION_BANK.filter(q => q.type === "dress"))'));
+  assert.equal(outfits.length, 8, 'Test obejmuje wszystkie osiem docelowych strojów.');
+  const steps = ['top', 'bottom', 'shoe'];
+  const agreement = {
+    'T-shirt':'is', hoodie:'is', shirt:'is', jacket:'is', jumper:'is', skirt:'is',
+    jeans:'are', trousers:'are', shorts:'are', trainers:'are', shoes:'are'
+  };
+  const alternatives = {top:['shirt','hoodie'], bottom:['skirt','jeans'], shoe:['shoes','trainers']};
+  function visibleTarget() {
+    const matches = [...h.html().matchAll(/<([a-z][\w-]*)\b(?=[^>]*\bclass=["'](?:[^"']*\s)?dress-target(?:\s[^"']*)?["'])[^>]*>([\s\S]*?)<\/\1>/gi)];
+    assert.equal(matches.length, 1, 'Aktywny krok ma dokładnie jedno polecenie .dress-target.');
+    return matches[0][2].replace(/<[^>]*>/g, '').replace(/&(?:amp|lt|gt|quot|#39);/g,
+      entity => ({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#39;':String.fromCharCode(39)}[entity]))
+      .replace(/\s+/g, ' ').trim();
+  }
+  for (const q of outfits) {
+    const lines = q.context.split('\n');
+    assert.equal(lines.length, 3, q.id + ': osobny cel dla góry, dołu i butów.');
+    h.run('prepareSession([QMAP.get(' + JSON.stringify(q.id) + ')],"dress","clothes","Przymierzalnia")');
+    for (const [index, key] of steps.entries()) {
+      const colorKey = key + 'Color', expected = lines[index];
+      assert.equal(expected, `My ${q.target[key]} ${agreement[q.target[key]]} ${q.target[colorKey]}.`,
+        q.id + '/' + key + ': q.context zachowuje poprawne is/are oraz docelowy kolor.');
+      h.act('dress-tab', {tab:key});
+      assert.equal(h.state().game.answers[0].dressStep, key);
+      assert.equal(visibleTarget(), expected, q.id + '/' + key + ': właściwy cel aktywnego kroku.');
+      const differentItem = alternatives[key].find(item => item !== q.target[key]);
+      h.act('dress-item', {part:key, item:differentItem});
+      assert.equal(h.state().game.answers[0].draft[key], differentItem, 'Wybór ubrania rzeczywiście zmienił draft.');
+      assert.equal(visibleTarget(), expected, q.id + '/' + key + ': zmiana ubrania nie zmienia polecenia.');
+      const differentColor = ['orange','purple'].find(color => color !== q.target[colorKey]);
+      h.act('dress-color', {part:key, color:differentColor});
+      assert.equal(h.state().game.answers[0].draft[colorKey], differentColor, 'Wybór koloru rzeczywiście zmienił draft.');
+      assert.equal(visibleTarget(), expected, q.id + '/' + key + ': zmiana koloru nie zmienia polecenia.');
+    }
+  }
+});
