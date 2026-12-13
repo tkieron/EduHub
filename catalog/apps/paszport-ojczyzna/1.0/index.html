@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f9f6ec">
+<meta name="eduhub:class" content="4">
+<meta name="eduhub:subject" content="Historia">
+<meta name="eduhub:name" content="Moja mała i wielka ojczyzna">
+<meta name="eduhub:version" content="1.0">
+<meta name="eduhub:resume" content="1">
+<title>Moja mała i wielka ojczyzna · Paszport odkrywcy</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#163343;--teal:#086760;--mute:#536971;--line:#d6ded8;--gold:#ffbf47;--paper:#fffef9;--bad:#a42932;--green:#006451;--redbg:#ffede9;--ok:#dcf6e8;--sun:#ffedb5}
+body{margin:0;color:var(--ink);font:16px/1.45 'Trebuchet MS',Arial,sans-serif;background-color:#f8f6ec;background-image:linear-gradient(#244e4a06 1px,transparent 1px),linear-gradient(90deg,#244e4a06 1px,transparent 1px);background-size:22px 22px}
+main{width:min(1020px,94%);margin:auto;padding-bottom:30px}
+button,a{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{border:1.5px solid var(--line);border-radius:14px;background:var(--paper);font-weight:bold;cursor:pointer;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 16px;line-height:1.25;transition:box-shadow .16s,background .16s,transform .16s;text-align:center}
+button:disabled{opacity:.52;cursor:default}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #db681b;outline-offset:3px}
+@media(hover:hover){button:hover:enabled{transform:translateY(-2px);box-shadow:0 4px 0 #23445326;border-color:var(--teal)}}
+button:active:enabled{transform:translateY(1px)}
+a{color:var(--teal);font-weight:bold;text-underline-offset:3px}
+svg{display:block;flex-shrink:0} .ic{width:22px;height:22px}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.13;text-wrap:balance}h1,h2,.title{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.03em}
+h2{font-size:clamp(25px,3vw,34px)}h3{font-size:19px}
+small,.small{font-size:14px;color:var(--mute);line-height:1.4}strong{font-weight:800}
+.row,nav,.brand,.meter,.actions,.line{display:flex;align-items:center;gap:12px}
+.row,nav{justify-content:space-between}
+nav{padding:18px 0}.brand{font-weight:900;letter-spacing:-.025em;font-size:20px;gap:9px}
+.brand svg{width:42px}
+.meter{font-size:14px;font-weight:bold;gap:7px}.meter svg{color:#ac6021}
+.plain{background:none;border:0;min-height:44px;padding:6px;color:var(--teal);font-size:15px}
+.hero{background:#ffedbe;border-radius:26px;overflow:hidden;isolation:isolate;position:relative;box-shadow:0 4px 0 #153b3812}
+.hero>svg{height:100%;width:100%;position:absolute;inset:0;z-index:-1}
+.copy{padding:35px 4% 42px;position:relative;width:55%;background:linear-gradient(90deg,#fff1ce 0%,#fff1cef9 38%,#fff1ce00 100%)}
+.eyebrow{display:flex;align-items:center;gap:8px;color:var(--teal);font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:1.6px}
+.copy h1{font-size:clamp(38px,5.25vw,59px);line-height:1.02;margin:12px 0 15px;letter-spacing:-.045em}
+.copy p{font-size:16px;max-width:320px;font-weight:600}
+.primary,.choice[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+.primary{box-shadow:0 3px 0 #064943}
+.gold{background:var(--gold);border-color:#eaa52e;box-shadow:0 3px 0 #bf822b}
+.actions{align-items:stretch;gap:14px;margin:20px 0 26px}.actions button{flex:1;padding:16px;gap:13px;font-size:18px;justify-content:flex-start;text-align:left;border-radius:17px}
+.actions button:not(.primary),.tile,.panel,.note{box-shadow:0 3px 0 #173e3811}
+.actions small,.tile small{display:block;font-weight:500;margin-top:3px}
+.primary small{color:#defcf1}.actions .ic{width:28px;height:28px}.actions .go,.go{margin-left:auto;width:20px}
+.route{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:14px 0 22px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;text-align:left;justify-content:flex-start;gap:11px;padding:15px;position:relative;font-size:17px}
+.tile .pic{width:83px;align-self:center}
+.num{position:absolute;top:10px;left:11px;font-size:12px;letter-spacing:1px;color:var(--mute)}
+.tile .track{margin:auto 0 0}.tile small{font-size:13px}
+.track{background:#dee7e1;height:8px;border-radius:6px;overflow:hidden;width:100%}.track i{display:block;height:100%;background:#128879;border-radius:6px}
+.earn{font-size:12px;color:var(--mute);width:100%;display:flex;align-items:center;justify-content:space-between;gap:5px}
+.earned{border:2px solid #16766c;background:#eef9ed}.earned .pic{transform:rotate(-9deg)}
+.foot{border-top:1px dashed #b6c7bd;padding-top:8px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+.note,.panel,details{border:1px solid var(--line);background:var(--paper);border-radius:20px;padding:20px}
+.note{display:flex;align-items:center;gap:12px;margin-bottom:12px;background:#fff2be;padding:13px 18px;font-weight:bold;flex-wrap:wrap}.note button{margin-left:auto}
+.narrow{max-width:730px;margin:0 auto}
+.panel{padding:clamp(16px,3vw,32px)}
+.stack{display:grid;gap:14px}.sp{margin:18px 0 10px}.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{font-size:15px;flex:auto}
+.selects{display:grid;gap:8px;grid-template-columns:1fr 1fr}.selects button{justify-content:flex-start;text-align:left;font-size:15px;padding:9px}.selects .pic{width:34px}
+.full{width:100%}.flex{flex:1}.big{font-size:18px;min-height:54px}
+.question{font:bold clamp(21px,3.8vw,28px)/1.23 'Trebuchet MS',Arial,sans-serif;letter-spacing:-.025em}.sub{color:var(--mute);font-size:15px;}
+.option{justify-content:flex-start;text-align:left;padding:11px 14px;min-height:54px;font-size:17px;line-height:1.32;width:100%}
+.token{flex:none;background:#eef1e8;border-radius:8px;font-size:14px;min-width:30px;height:30px;display:inline-grid;place-items:center;color:#3e565c;padding:0 5px}
+.sel{border-color:var(--teal);background:#dff3ea;color:#075b50;box-shadow:0 0 0 1px var(--teal) inset}.sel .token{background:var(--teal);color:white}
+.options{display:grid;gap:9px}.ok,.wrong,.answer{border-radius:14px;padding:13px 15px;line-height:1.4}.ok{background:var(--ok);color:var(--green)}.wrong{background:var(--redbg);color:var(--bad)}.answer{background:var(--sun);color:#724608}
+button.ok,button.wrong,button.answer{opacity:1;border:2px solid currentColor}.locked button:disabled{opacity:1}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;align-items:stretch}.pair>div{display:grid;gap:8px;grid-auto-rows:1fr}.pair button{font-size:15px;padding:9px;justify-content:flex-start;overflow-wrap:anywhere;gap:6px;text-align:left}
+.pair .token{min-width:23px;height:25px;padding:3px}
+.paired{background:#eef1e9}.paired .token{background:var(--ink);color:white}
+.score{font-size:14px;color:var(--mute);font-weight:bold}
+.details{font-size:15px;line-height:1.5}.details b{display:block;margin-bottom:4px}
+details{padding:14px 16px;border-radius:14px}summary{cursor:pointer;line-height:1.35;font-weight:bold}details[open] summary{margin-bottom:10px}
+.fcard{text-align:center;background:linear-gradient(#fffef9 97%,#edf6f1 97%);min-height:240px;padding:28px 14px;display:grid;align-content:center;gap:20px;border:2px dashed #bbd2c8;border-radius:16px}
+.fcard p{font-size:19px}.pic{width:76px}.center{display:flex;justify-content:center;text-align:center}
+.chart{width:min(100%,360px);margin:auto;position:relative}.chart>svg{width:100%}.map{width:min(100%,330px)}.map button{position:absolute;min-height:0;padding:0;transform:translate(-50%,-50%)!important;width:14%;aspect-ratio:1;border-radius:50%;border:2px solid var(--teal);box-shadow:0 2px 3px #162c3440;font-size:16px}
+.map button.sel{background:var(--teal);color:white;border-color:white}
+.map button.wrong{color:white;background:var(--bad)}.map button.ok{background:#006451;color:white}.map button.answer{color:#50360e;background:#ffca4b}
+.mapkey{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:14px;text-align:left;justify-items:start}
+.flag{width:100px;border:1px solid #adbcb6}.flaggrid{display:flex;gap:8px;flex-wrap:wrap}.flaggrid button{width:auto;flex:1;justify-content:center}
+.warn{color:var(--bad);text-align:center;padding:8px}
+dialog{max-width:min(420px,92%);border:none;border-radius:20px;color:var(--ink);padding:24px}dialog::backdrop{background:#142c3db3}
+@media(max-width:800px){.actions button{padding:12px;font-size:16px;gap:8px}.actions small{font-size:13px}.actions .go{display:none}.tile{font-size:15px;padding:11px}.tile .pic{width:66px}.copy{width:65%}.hero>svg{width:110%;left:-10%}.route{gap:7px}}
+@media(max-width:660px){
+ main{width:calc(100% - 28px)}nav{padding:10px 0}.brand{font-size:17px}.brand svg{width:34px}.meter{font-size:13px;gap:4px}
+ .copy{width:100%;padding:20px 18px 122px;background:linear-gradient(#fff0cc 0%,#fff0cc 42%,#fff0cc00 67%)}
+ .copy p{font-size:14px;max-width:168px}.copy h1{font-size:clamp(33px,9vw,42px);margin:7px 0 9px}.eyebrow{font-size:11px;letter-spacing:1.1px}.hero>svg{height:57%;width:100%;inset:auto 0 0}.hero{border-radius:20px}
+ .actions{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:13px 0 23px}.actions button{padding:12px 10px;gap:7px}.actions .ic{width:22px}.actions .primary{grid-column:span 2;font-size:18px;padding:13px 16px;gap:12px}.primary .go{display:block}.actions button small{font-size:12px}
+ .route{grid-template-columns:1fr;gap:9px;margin:11px 0 15px}.tile{display:grid;width:100%;grid-template-columns:56px 1fr 48px;grid-template-rows:auto auto;gap:4px 10px;align-items:center;padding:9px 13px;font-size:17px}.tile .pic{grid-row:1/3;width:56px}.tile small{font-size:13px}.tile .track{height:5px;grid-column:2}.num{display:none}.tile .earn{grid-row:1/3;grid-column:3;display:grid;gap:2px;justify-items:center;justify-content:center;font-size:13px}.earn span{display:none}.earn .ic{width:19px}
+ .foot{gap:4px;justify-content:space-around}.foot button{font-size:13px}.stack{gap:12px}.option{font-size:16px;padding:9px 11px}.pair{gap:6px}.pair button{font-size:14px;padding:7px;gap:4px}.selects{grid-template-columns:1fr}.small,small{font-size:13px}.row,.line{gap:8px}.note{font-size:14px}.note button{min-height:43px}.flaggrid button{padding:8px}.flag{width:63px}.score{font-size:12px}.panel{border-radius:17px}.mobhide{display:none}
+}
+@media(max-width:365px){main{width:calc(100% - 18px)}.actions button{font-size:15px;padding:11px 6px}.actions small{font-size:11px}.tile{font-size:15px}.tile small{font-size:12px}.meter{font-size:12px}.brand{font-size:15px}.pair button{font-size:13px}.panel{padding:12px}.copy{padding-bottom:111px}.copy p{max-width:145px}.mapkey{font-size:13px}}
+@media print{body{background:white}nav,.noprint{display:none}details{break-inside:avoid}details>*{display:block!important}.panel{border:none;box-shadow:none;padding:0}}
+</style>
+</head>
+<body>
+<main id="root"></main>
+<dialog id="ask"><div class="stack"><h3>Rozpocząć nową rundę?</h3><p>Nowa runda zastąpi przerwaną. Zdobyte pieczątki i zadania do poprawy zostaną.</p><button class="primary" id="yes">Zacznij nową rundę</button><button onclick="this.closest('dialog').close()">Anuluj</button></div></dialog>
+<script>
+'use strict';
+const stops=['Rodzina i pokolenia','Mała ojczyzna','Polska na mapie','Naród i państwo','Symbole i święta'];
+const pages=['32–38, 52','39–44, 52','39, 45','45–47, 50–51','47–52'];
+const hints=['Pamiątki, krewni i drzewo rodzinne','Łódź, tradycje i legendy','Krainy, województwa i sąsiedzi','Obywatelstwo i patriotyzm','Polska i Unia Europejska'];
+const bank=[],cards=[];
+let t=0;
+function q(prompt,line,why,kind='one',n=1,art=''){
+ const values=line.split('|');bank.push({id:bank.length,t,prompt,values,why,kind,n,art});
+}
+function pair(prompt,line,why){q(prompt,line,why,'pair',line.split('|').length)}
+function many(prompt,line,n,why){q(prompt,line,why,'many',n)}
+function order(prompt,line,why){q(prompt,line,why,'order',line.split('|').length)}
+function visual(art,prompt,line,why){q(prompt,line,why,'one',1,art)}
+function flash(a,b,art=''){cards.push({t,a,b,art})}
+visual('tree','Kim jest Iga dla Oli?','Kuzynką|Siostrą|Ciocią','Ewa i Adam to rodzeństwo. Ich córki są kuzynkami.')
+visual('tree','Kto jest wujkiem Oli, czyli bratem jej mamy?','Adam|Jan|Leon','Mama Oli to Ewa. Jej bratem jest Adam.')
+visual('tree','Kim jest Zofia dla Leona?','Babcią|Mamą|Ciocią','Od Leona przejdź przez Ewę o dwa pokolenia w górę.')
+visual('tree','Ile pokoleń widać na tym drzewie?','3|2|7','Każdy poziom oznacza pokolenie. Policz rzędy, a nie osoby.')
+visual('tree','Kim jest Ewa dla Igi?','Ciocią|Kuzynką|Babcią','Ewa to siostra Adama, taty Igi. Jest więc ciocią Igi.')
+visual('tree','Kto jest bratem Oli?','Leon|Adam|Jan','Ola i Leon mają wspólną mamę, Ewę. Iga jest ich kuzynką.')
+q('Jak nazywa się nauka badająca dzieje rodzin i więzi między ich członkami?','Genealogia|Chronologia|Geografia','Genealog szuka śladów przodków i ustala, kto jest kim w rodzinie.')
+q('Kilkanaście rodzin wywodzi się od jednego przodka. Co tworzą razem?','Ród|Jedno pokolenie|Naród','Ród może obejmować wiele rodzin i wiele pokoleń pochodzących od wspólnego przodka.')
+q('Co sprawia, że dwie osoby są krewnymi?','Mają wspólnego przodka|Mają takie samo nazwisko|Urodziły się w tym samym roku','Samo nazwisko nie wystarcza. Więzy pokrewieństwa wynikają ze wspólnego pochodzenia.')
+q('Tata i rodzice jego żony są dla siebie…','powinowatymi|rodzeństwem|przodkami','Ich więź rodzinna wynika z małżeństwa taty z mamą. To powinowactwo.')
+q('Ola ma 10 lat, a jej brat 22. Czy są w tym samym pokoleniu rodziny?','Tak, oboje są dziećmi tych samych rodziców|Nie, brat jest już dorosły|Tylko jeśli mają to samo nazwisko','Rodzeństwo należy do tego samego pokolenia, choć może je dzielić wiele lat.')
+q('Babcia i wnuczka noszą różne nazwiska. Jak to wyjaśnić?','Po ślubie można zmienić nazwisko|Krewne muszą mieć to samo nazwisko|Tylko rodzeństwo może mieć różne nazwiska','Po ślubie można np. przyjąć nazwisko drugiej osoby. Pokrewieństwo się przez to nie zmienia.')
+many('Co pomoże poznać dzieciństwo prababci?','Jej świadectwo szkolne|Nagrana rozmowa z prababcią|Jej zdjęcie klasowe|Dzisiejszy plan lekcji wnuka|Spis obecnych uczniów klasy',3,'Dokument, relacja ustna i zdjęcie dostarczają różnych informacji. Warto je porównać.')
+q('Chcesz nagrać opowieść dziadka. Co robisz najpierw?','Pytam dziadka o zgodę|Włączam dyktafon ukradkiem|Udostępniam jego zdjęcie','Przed nagrywaniem poproś o zgodę. Gdy ktoś woli nie być nagrywany, zaproponuj notatki.')
+q('Jak zabezpieczyć jedyne stare zdjęcie, gdy robisz plakat?','Użyć kopii i podpisać osoby|Przykleić oryginał taśmą|Wyciąć z oryginału twarze','Zachowaj oryginał. Na kopii zapisz, kogo widać, gdzie i kiedy powstało zdjęcie.')
+q('W którym dokumencie najlepiej sprawdzić, kiedy pradziadkowie wzięli ślub?','W ich akcie małżeństwa|W świadectwie szkolnym dziadka|Na odwrocie pocztówki z wakacji','Akt małżeństwa zawiera datę ślubu. Dokumentów można też szukać w urzędach i archiwach.')
+pair('Połącz nazwy z osobami w rodzinie.','Stryj~Brat taty|Bratowa~Żona brata|Zięć~Mąż córki|Synowa~Żona syna','Zacznij od pary dzieci i ich małżonków. Córka ma męża, czyli zięcia rodziców, a syn żonę, czyli ich synową.')
+pair('Kto jest kim po ślubie? Dopasuj przykłady.','Teść~Ojciec żony|Teściowa~Mama męża|Szwagier~Brat męża|Szwagierka~Siostra żony','Rodzice męża lub żony to teściowie. Szwagrem jest też np. mąż siostry, a szwagierką siostra męża.')
+pair('Dopasuj dawne określenia do przykładów.','Po kądzieli~Tata mamy|Po mieczu~Mama taty|Brat wujeczny~Syn brata mamy','O stronie rodziny decyduje pierwszy krok od dziecka. Przez mamę idziemy po kądzieli, przez tatę po mieczu.')
+order('Ułóż pokolenia od najstarszego do najmłodszego.','Prababcia Oli|Babcia Oli|Mama Oli|Ola','Każdy kolejny krok prowadzi od matki do córki.')
+q('Ola jest córką Ewy. Ewa jest córką Zofii, a Iga córką brata Ewy. Uzupełnij drzewo.','Zofia|Ewa|Iga|Ola','Na górze jest najstarsze pokolenie. Ewa łączy swoją mamę Zofię z córką Olą.','build',4)
+pair('Co oznaczają te pojęcia?','Genealogia~Nauka o dziejach rodzin|Pokolenie~Jeden poziom drzewa|Ród~Rodziny o wspólnym przodku','Drzewo pomaga zobaczyć wyniki badań genealogicznych. Pionowo przechodzimy między pokoleniami.')
+flash('Co może być pamiątką rodzinną?','Na przykład list, fotografia lub zegarek po dziadku. Taki przedmiot pomaga odtworzyć losy bliskich i opowiedzieć o ich życiu.')
+flash('Krewny czy powinowaty?','Z kuzynką masz wspólnych przodków, więc jest krewną. Z żoną brata łączy Cię jego małżeństwo, więc to powinowata.')
+flash('Czym różni się ród od pokolenia?','Ród obejmuje rodziny wywodzące się od wspólnego przodka. Pokolenie to jeden poziom w drzewie, np. dzieci i ich kuzyni.')
+flash('Jak odczytać drzewo rodziny?','W tym drzewie rodzice są nad dziećmi. Ewa i Adam mają tych samych rodziców. Dzieci Ewy są kuzynostwem Igi.','tree')
+flash('Co znaczy „po kądzieli”, a co „po mieczu”?','Po kądzieli szukamy przodków mamy, a po mieczu przodków taty. Babcia po mieczu to mama taty.')
+flash('Jak zacząć badania genealogiczne?','Zapytaj bliskich o daty, miejsca i dawne nazwiska. Porównaj wspomnienia z dokumentami i zdjęciami. Ułóż drzewo na podstawie kopii.')
+flash('Stryj, bratowa, synowa i zięć – kto to?','Stryj to brat taty. Bratowa to żona brata. Synowa to żona syna, a zięć to mąż córki.')
+flash('Kogo nazywamy teściami, szwagrem i szwagierką?','Teściowie to rodzice męża lub żony. Brat męża lub żony to szwagier, siostra to szwagierka. Szwagrem jest też mąż siostry.')
+t=1;
+q('Co może być Twoją małą ojczyzną?','Dzielnica, z którą czuję więź|Wyłącznie stolica państwa|Każde miejsce, przez które przejeżdżam','Więź z domem, ludźmi i wspomnieniami może dotyczyć wsi, miasta, dzielnicy lub całego regionu.')
+q('Czym jest region?','Obszarem wyróżniającym się np. historią i przyrodą|Każdym państwem należącym do UE|Zawsze jednym województwem','Region wyróżniają m.in. krajobraz, tradycje i dzieje. Granice regionu i województwa mogą się różnić.')
+many('Co pozwala rozpoznać kulturę regionu?','Miejscowa gwara|Ludowy strój|Tradycyjne potrawy|Numer strony w atlasie|Dzisiejsza temperatura',3,'Gwara to lokalny sposób mówienia. Strój, przepisy, muzyka i obyczaje także wyróżniają region.')
+q('Dlaczego na Pomorzu rozwijało się rybołówstwo, a na Podhalu hodowla owiec?','Wybrzeże i górskie pastwiska sprzyjały innym zajęciom|Wszędzie były takie same warunki|Zadecydowały tylko nazwy regionów','Dostęp do morza ułatwiał połowy ryb. Na górskich łąkach można było wypasać owce.')
+q('W gwarze i kuchni Śląska są ślady sąsiednich kultur. Skąd się wzięły?','Z dawnych kontaktów ludzi i zmian granic|Z jednakowej pogody w całej Europie|Z wprowadzenia wspólnej waluty','Ludzie przez wieki wymieniali towary, przepisy i słowa. Zmieniała się też przynależność Śląska do różnych państw.')
+q('Co jest przykładem kultury niematerialnej?','Melodia ludowej pieśni|Drewniana chata|Haftowana kamizelka','Melodię można przekazać, śpiewając. Chata i kamizelka są materialne, bo są przedmiotami.')
+pair('Paczki z podróży straciły adresy. Dopasuj przysmaki.','Pierniki~Toruń|Oscypek~Podhale|Rogal świętomarciński~Poznań','Pierniki kojarzymy z Toruniem. Oscypek to ser z gór. Rogala tradycyjnie je się w Poznaniu 11 listopada.')
+pair('Dopasuj miejsce do miasta.','Żuraw nad Motławą~Gdańsk|Zamek na Wawelu~Kraków|Ławeczka Tuwima~Łódź|Zamek przy placu Zamkowym~Warszawa','Żuraw przypomina o porcie. Wawel wznosi się nad Wisłą w Krakowie. W Łodzi poeta siedzi przy Piotrkowskiej.')
+q('Co wyróżnia legendę jako opowieść?','Łączy prawdopodobne zdarzenia z fantastyką|Zawsze zawiera wyłącznie potwierdzone fakty|Jest spisem nazw miejscowości','W legendzie istniejące miasto może być tłem spotkania z mówiącym zwierzęciem.')
+q('Pod Wawelem nad Wisłą mieszkał smok. Co w tej opowieści jest fantastyczne?','Żyjący smok|Rzeka Wisła|Wzgórze wawelskie','Wawel i Wisłę można zobaczyć w Krakowie. Smok to postać fantastyczna.')
+q('Na planie miasta chcesz sprawdzić, co oznacza znak wieży. Gdzie zajrzysz?','Do legendy mapy|Do drzewa genealogicznego|Do opowieści o założeniu miasta','Legenda mapy objaśnia znaki. Słowo „legenda” oznacza też opowieść o przeszłości.')
+pair('Z jakimi miastami wiążą się te opowieści?','Smok Wawelski~Kraków|Złota Kaczka~Warszawa|Rogal jak podkowa~Poznań','W Krakowie szukaj Wawelu. W Warszawie opowiadano o zaczarowanej kaczce, w Poznaniu o podkowie z legendy o rogalach.')
+q('Jaki kształt według legendy zainspirował poznańskiego piekarza?','Podkowy konia św. Marcina|Korony króla|Herbu miasta Łodzi','Piekarz miał upiec ciasto podobne do podkowy. To legendarne wyjaśnienie kształtu rogala.')
+q('Który obiekt jest miejscem pamięci narodowej?','Pomnik poległych w obronie kraju|Biletomat przy dworcu|Współczesny parking','Pomniki, tablice i cmentarze wojenne mogą upamiętniać osoby lub wydarzenia ważne dla wspólnoty.')
+q('Na Piotrkowskiej w Łodzi widzisz rzeźbę poety na ławce. Kogo upamiętnia?','Juliana Tuwima|Józefa Wybickiego|Mikołaja Kopernika','Ławeczka Tuwima stoi przy Piotrkowskiej 104. Tak miasto przypomina o urodzonym w Łodzi poecie.')
+q('W jednej z łódzkich legend cieśla Janusz wędruje przez okolicę pełną rzek. Co wyjaśnia ta opowieść?','Skąd wzięła się nazwa Łódź|Jak napisano polski hymn|Dlaczego w Krakowie jest Wawel','To jedna z legend o nazwie miasta. Sama opowieść nie jest dowodem na prawdziwe pochodzenie nazwy.')
+q('Jak sprawdzisz, czy w starej łódzkiej fabryce naprawdę produkowano tkaniny?','Porównam dawne dokumenty z eksponatami w muzeum|Poszukam odpowiedzi na fladze miasta|Uznam każdą legendę za fakt','Porównanie różnych źródeł pomaga odróżnić informacje historyczne od zmyślonych.')
+q('Co pokażesz na wystawie o tradycyjnych strojach z okolic Łowicza?','Wielobarwny pasiak|Koszulkę reprezentacji Polski|Mundur listonosza','Barwne pasy to rozpoznawalny motyw stroju łowickiego z regionu łódzkiego.')
+flash('Mała ojczyzna i ojczyzna – co je różni?','Mała ojczyzna to bliska Ci okolica, np. dzielnica Łodzi. Wielka ojczyzna to kraj, z którym czujesz więź, np. Polska.')
+flash('Dlaczego regiony się różnią?','Morze, góry i gleby wpływały na zajęcia mieszkańców. Handel, wędrówki ludzi i zmiany granic wpływały na język, budownictwo i kuchnię.')
+flash('Jakie dwa znaczenia ma „legenda”?','To opowieść łącząca rzeczywistość z fantastyką albo objaśnienie znaków na mapie. Wawel istnieje, a smok pochodzi z legendy.')
+flash('Opowiedz legendę o Złotej Kaczce.','W warszawskich podziemiach chłopiec dostał od zaczarowanej kaczki pieniądze. Miał wydać je tylko na siebie. Pomógł ubogiemu i stracił szansę na skarb. Warszawa istnieje, czary to fantazja.')
+flash('Jak opisać okolicę Łodzi?','W Łodzi dawne fabryki przypominają o włókiennictwie. Przy Piotrkowskiej stoi Ławeczka Tuwima. W okolicach Łowicza spotkasz kolorowe stroje w pasy i wycinanki.')
+flash('Jak odróżnić miejsce pamięci od zabytku?','Miejsce pamięci przypomina o osobie lub wydarzeniu, np. pomnik. Zabytek to cenna pamiątka przeszłości, np. dawny pałac. Czasem jedno miejsce jest i tym, i tym.')
+flash('Co łączy podkowę z Poznaniem?','Według legendy piekarz zobaczył podkowę konia św. Marcina i wymyślił podobny wypiek. Rogale świętomarcińskie tradycyjnie je się 11 listopada.')
+t=2;
+const places=['Pomorze Gdańskie','Mazury','Wielkopolska','Mazowsze','Dolny Śląsk','Małopolska','okolice Łodzi'];
+const clues=['Na północy, nad Bałtykiem, leży Gdańsk.','Kraina jezior leży na północnym wschodzie Polski, na północ od Mazowsza.','Szukaj Poznania na zachodzie, między Pomorzem a Dolnym Śląskiem.','Warszawa leży na Mazowszu, na południe od Mazur.','Wrocław leży w południowo-zachodniej części Polski.','Kraków leży na południu, nad Wisłą.','Łódź leży w środkowej Polsce. Jest stolicą województwa łódzkiego.'];
+places.forEach((v,i)=>q('Wskaż na mapie '+v+'.',[v,...places.filter(a=>a!==v)].join('|'),clues[i],'map'))
+q('Ile województw ma Polska?','16|12|17|27','Województwa ułatwiają zarządzanie krajem. Na mapie ze strony 45 można policzyć ich 16.')
+q('Wskaż stolicę województwa łódzkiego.','Łódź|Łowicz|Sieradz|Warszawa','Łódź to miasto, a łódzkie to województwo. Łowicz i Sieradz też leżą w jego granicach.')
+q('Po co dzielimy kraj na województwa?','Aby łatwiej nim zarządzać|Aby każde miało swój hymn państwowy|Aby każde stało się osobnym krajem','Województwo to część podziału administracyjnego Polski. Region historyczny może mieć inne granice.')
+many('Wybierz wszystkich lądowych sąsiadów Polski spośród podanych krajów.','Niemcy|Litwa|Czechy|Węgry|Austria|Łotwa',3,'Z Polską graniczą też Rosja, Białoruś, Ukraina i Słowacja. Razem jest siedmiu sąsiadów lądowych.')
+pair('Połącz sąsiadów Polski z kierunkami.','Niemcy~Zachód|Słowacja~Południe|Litwa~Północny wschód|Ukraina~Południowy wschód','Na typowej mapie północ jest u góry. Niemcy znajdziesz po lewej, a Litwę u góry po prawej.')
+q('Które państwo graniczy z północną Polską przez obwód królewiecki?','Rosja|Białoruś|Estonia','Obwód królewiecki to część Rosji nad Bałtykiem, sąsiadująca z Polską i Litwą.')
+q('Jedziesz z Mazur na Mazowsze. Jaki kierunek wybierasz?','Południe|Północ|Zachód','Na mapie ze strony 39 Mazowsze widnieje poniżej Mazur, czyli na południe od nich.')
+q('Gdzie w Europie leży Polska?','W środkowej części Europy, nad Bałtykiem|Na zachodnim krańcu Europy, nad Atlantykiem|Na południu, nad Morzem Czarnym','Polska leży w Europie Środkowej. Jej północne wybrzeże oblewa Morze Bałtyckie.')
+pair('Które miasto leży w którym województwie?','Gdańsk~Pomorskie|Kraków~Małopolskie|Poznań~Wielkopolskie|Warszawa~Mazowieckie','Zapamiętaj stolice województw przez skojarzenie z regionem, np. Poznań i Wielkopolska.')
+q('Która para sąsiadów leży przy południowej granicy Polski?','Czechy i Słowacja|Litwa i Rosja|Białoruś i Litwa','Na południe od Polski leżą Czechy i Słowacja. Granica biegnie m.in. przez góry.')
+flash('Zlokalizuj Łódź na mapie Polski.','Łódź leży blisko środka Polski. Jest stolicą województwa łódzkiego. Zwróć uwagę, gdzie względem Łodzi leżą inne regiony.','atlas')
+flash('Region czy województwo?','Region wyróżniają dzieje, przyroda lub zwyczaje. Województwo służy zarządzaniu państwem. Polska ma 16 województw.')
+flash('Wymień siedmiu sąsiadów lądowych Polski.','Od zachodu wzdłuż południowej granicy i dalej na wschód i północ to Niemcy, Czechy, Słowacja, Ukraina, Białoruś, Litwa i Rosja.','borders')
+flash('Które krainy leżą na północy i południu?','Na północy leżą m.in. Pomorze i Mazury. Na południu szukaj Śląska i Małopolski. Mazowsze leży na południe od Mazur.','atlas')
+flash('Jak czytać mapę?','Sprawdź tytuł, kierunki i legendę. Jeśli północ jest u góry, wschód jest po prawej, zachód po lewej, a południe na dole.','borders')
+t=3;
+q('Co nazywamy narodem?','Wspólnotę, którą łączą m.in. historia, kultura i poczucie więzi|Każdą grupę podróżującą tym samym pociągiem|Wyłącznie osoby mieszkające w jednym mieście','Naród tworzą ludzie, którzy czują, że do niego należą. Mogą mieszkać w różnych krajach.')
+q('Które pojęcie opisuje obszar z granicami, ludnością, prawem i niezależną władzą?','Państwo|Ród|Pokolenie','W definicji państwa szukaj pięciu cech. Naród to wspólnota ludzi, a państwo organizuje życie na danym terytorium.')
+many('Odtwórz z pamięci pięć cech państwa z podręcznika.','Terytorium|Granice|Ludność|Władza|Prawo|Jeden wspólny zawód|Dostęp do morza|Wspólna religia',5,'Na pięciu palcach policz obszar, jego granice, ludzi, władzę i zasady, czyli prawo.')
+q('Czego brakuje na liście „terytorium, granice, ludność, prawo”?','Władzy|Wspólnej kuchni|Dostępu do morza','Kto podejmuje decyzje w sprawach państwa? Robią to jego władze.')
+q('Co znaczy, że władza państwa jest suwerenna?','Jest niezależna od władzy innego państwa|Może działać bez żadnego prawa|Rządzi wszystkimi sąsiadami','Suwerenność oznacza samodzielne decydowanie o własnych sprawach.')
+q('Jak brzmi pełna oficjalna nazwa naszego państwa?','Rzeczpospolita Polska|Republika Polaków|Królestwo Polskie','W skrócie piszemy RP. Stolicą Rzeczypospolitej Polskiej jest Warszawa.')
+q('Lena jest obywatelką Polski, ale czuje przynależność do innego narodu. Czy to możliwe?','Tak, obywatelstwo i narodowość to różne sprawy|Nie, zawsze muszą być jednakowe|Tak, ale tylko do ukończenia szkoły','Obywatelstwo to więź prawna z państwem. Narodowość wiąże się z poczuciem przynależności do narodu.')
+q('Tomek od lat mieszka za granicą i czuje się Polakiem. Czy może należeć do narodu polskiego?','Tak, miejsce zamieszkania o tym nie przesądza|Nie, musi mieszkać w Polsce|Tylko w dniu święta państwowego','Poczucie przynależności, język i kultura mogą łączyć ludzi również poza granicami kraju.')
+q('Jak nazywa się zbiór zasad obowiązujących w państwie?','Prawo|Tradycja|Genealogia','Prawo określa, co wolno i jakie obowiązki mają obywatele oraz władze.')
+q('Które zdanie mówi o prawie dorosłego obywatela Polski?','Może wybierać posłów w wyborach|Musi dbać o środowisko|Powinien przestrzegać prawa','Udział w wyborach to przykład prawa obywatelskiego. Przestrzeganie prawa jest obowiązkiem.')
+many('Które działania wyrażają codzienny patriotyzm?','Dbanie o wspólny park|Poznawanie historii okolicy|Opieka nad miejscem pamięci|Wyśmiewanie osób z innego kraju|Pisanie po zabytkowym murze',3,'Miłość do ojczyzny widać w trosce o ludzi, przyrodę i wspólne dziedzictwo. Idzie ona w parze z szacunkiem dla innych.')
+pair('Dobierz pojęcia do ich znaczeń.','Narodowość~Więź z narodem|Obywatelstwo~Więź prawna z państwem|Patriotyzm~Miłość i troska o ojczyznę','Naród wiąże się z tożsamością. Państwo określa prawa i obowiązki obywateli. Patriotyzm wyrażamy czynami.')
+pair('Połącz przykłady z pojęciami.','Państwo~Rzeczpospolita Polska|Naród~Polacy|Mała ojczyzna~Bliska sercu dzielnica','Zauważ różnicę między państwem, wspólnotą ludzi i bliską okolicą.')
+q('Co oznaczało dawniej słowo „ojczyzna” według podręcznika?','Majątek odziedziczony po ojcu|Granice miasta|Siedzibę króla','W wyrazach „ojciec” i „ojczyzna” słychać podobieństwo. Dziś mówimy tak o bliskim nam kraju.')
+flash('Jak odróżnić naród od państwa?','Naród to ludzie połączeni poczuciem wspólnoty, kulturą, historią i często językiem. Państwo organizuje życie ludzi na określonym obszarze.')
+flash('Pokaż na palcach pięć cech państwa.','Terytorium, granice, ludność, władza, prawo. Spróbuj podać je ponownie bez patrzenia.')
+flash('Co różni obywatelstwo i narodowość?','Obywatelstwo wiąże człowieka z państwem przez prawa i obowiązki. Narodowość oznacza przynależność do narodu. Obywatel Polski może czuć się np. Litwinem.')
+flash('Jak okazać patriotyzm poza świętami?','Poznaj dzieje okolicy, zadbaj o park, pomóż sąsiadom lub posprzątaj miejsce pamięci. To troska o wspólny kraj.')
+flash('Co znaczy „suwerenne państwo”?','Samodzielnie decyduje o swoich sprawach. Jego władza jest niezależna od innych państw i działa na podstawie prawa.')
+t=4;
+many('Wybierz trzy symbole państwowe Polski.','Biel i czerwień|Orzeł Biały w koronie na czerwonym tle|Mazurek Dąbrowskiego|Oda do radości|Warszawska Syrenka',3,'Szukaj barw, godła i hymnu. Syrenka jest symbolem Warszawy, a melodia Ody do radości jest hymnem UE.')
+q('Wskaż polską flagę.','Biały pas nad czerwonym|Czerwony pas nad białym|Biały pas nad niebieskim','Na polskiej fladze u góry jest biel, a u dołu czerwień.','flag')
+q('Jak wygląda godło Polski?','Biały orzeł w złotej koronie na czerwonym tle|Czerwony orzeł na białym tle|Biały orzeł bez korony na niebieskim tle','Zapamiętaj trzy szczegóły. Orzeł jest biały, korona złota, a tło czerwone.')
+q('Kto napisał słowa Mazurka Dąbrowskiego?','Józef Wybicki|Jan Henryk Dąbrowski|Ludwig van Beethoven','Dąbrowski pojawia się w tytule, lecz autorem słów był Józef Wybicki.')
+pair('Dopasuj daty z historii polskich symboli.','1797~Powstanie pieśni Wybickiego|1831~Uznanie bieli i czerwieni za barwy narodowe|1927~Pieśń zostaje oficjalnym hymnem','Najpierw powstała pieśń. Oficjalnym hymnem stała się 130 lat później.')
+q('Kiedy obchodzimy Dzień Flagi RP?','2 maja|3 maja|1 maja|11 listopada','Dzień Flagi jest dzień przed świętem Konstytucji 3 maja.')
+q('Co robisz, gdy na szkolnym apelu zaczyna się polski hymn?','Zachowuję powagę i staję prosto, z rękami wzdłuż ciała|Siadam i zaczynam rozmowę|Klaszczę w rytm muzyki','Podczas hymnu okazujemy szacunek. Jeśli możesz, stań prosto i spokojnie, możesz też śpiewać.')
+q('Gdzie można zobaczyć polską flagę poza Polską?','Na budynku polskiej ambasady|Tylko na Księżycu|Wyłącznie w granicach Polski','Flagi zobaczysz m.in. przy ambasadach i na międzynarodowych zawodach sportowych.')
+q('W którym kraju podczas hymnu często kładzie się prawą dłoń na sercu?','W Stanach Zjednoczonych|W Polsce, na każdym apelu|W każdym państwie Unii Europejskiej','W USA taki gest wyraża szacunek i przywiązanie do kraju. W Polsce na apelu ręce trzymamy wzdłuż ciała.')
+pair('Połącz daty z nazwami świąt.','3 maja~Święto Narodowe Trzeciego Maja|15 sierpnia~Święto Wojska Polskiego|11 listopada~Narodowe Święto Niepodległości','W maju wspominamy konstytucję, w sierpniu Bitwę Warszawską, a w listopadzie odzyskanie niepodległości.')
+pair('W którym roku to się wydarzyło?','1791~Uchwalenie Konstytucji 3 maja|1918~Odzyskanie niepodległości|1920~Bitwa Warszawska|2004~Wejście Polski do UE','Niepodległość wróciła w 1918 roku. Dwa lata później Polacy zwyciężyli w Bitwie Warszawskiej.')
+q('Co upamiętnia Święto Narodowe Trzeciego Maja?','Uchwalenie konstytucji w 1791 roku|Odzyskanie niepodległości w 1918 roku|Zwycięstwo w 1920 roku','Konstytucja, zwana też Ustawą Rządową, określała zasady działania państwa.')
+q('Dlaczego Święto Wojska Polskiego obchodzimy 15 sierpnia?','Na pamiątkę zwycięstwa w Bitwie Warszawskiej|Na pamiątkę uchwalenia konstytucji|Na pamiątkę przystąpienia do UE','W sierpniu 1920 roku polskie wojsko pokonało pod Warszawą wojska bolszewickie.')
+q('Co symbolizuje data 11 listopada 1918 roku?','Odzyskanie przez Polskę niepodległości|Powstanie polskiego hymnu|Uchwalenie Konstytucji 3 maja','Po 123 latach zaborów Polska odzyskała niepodległość. W Poznaniu tego dnia jest też lokalny zwyczaj jedzenia rogali.')
+q('Jak długo trwał okres zaborów od utraty państwowości w 1795 roku do 1918 roku?','123 lata|100 lat|130 lat','Odejmij 1795 od 1918. Wynik to 123 lata.')
+order('Ułóż wydarzenia od najwcześniejszego.','Konstytucja 3 maja|Odzyskanie niepodległości|Bitwa Warszawska|Wejście Polski do UE','Kolejne lata to 1791, 1918, 1920 i 2004.')
+q('Czym święto państwowe różni się od lokalnego zwyczaju?','Przypomina o wydarzeniu ważnym dla całego państwa|Zawsze dotyczy jednej dzielnicy|Zawsze oznacza dzień wolny od nauki','Nie każde święto państwowe jest dniem wolnym. Lokalne zwyczaje mogą być charakterystyczne dla jednego miasta.')
+q('W którym roku Polska dołączyła do Unii Europejskiej?','2004|1999|1927|2010','Polska przystąpiła do Unii Europejskiej 1 maja 2004 roku.')
+q('Ile państw należy do UE według podręcznika?','27|12|16|7','Państw członkowskich jest 27. Dwunastu gwiazd na fladze nie przeliczamy na kraje.')
+visual('eu','Co oznacza krąg gwiazd na fladze UE?','Jedność i solidarność|Liczbę państw członkowskich|Liczbę języków w Europie','Dwanaście złotych gwiazd na niebieskim tle tworzy krąg. Ich liczba nie zmienia się po przyjęciu nowego państwa.')
+q('Jak wygląda flaga Unii Europejskiej?','12 złotych gwiazd w kręgu na niebieskim tle|27 białych gwiazd na niebieskim tle|12 złotych gwiazd na czerwonym tle','Na niebieskim tle jest zawsze 12 złotych gwiazd. Krąg oznacza jedność.')
+q('Z którego utworu pochodzi melodia hymnu UE?','Z Ody do radości z IX Symfonii Beethovena|Z Mazurka Dąbrowskiego|Z poloneza Chopina','Ludwig van Beethoven skomponował IX Symfonię. Melodia jej finału jest hymnem europejskim.')
+many('Co ułatwia obywatelom Polski członkostwo w UE?','Podróżowanie między państwami UE|Naukę w innych krajach UE|Podjęcie pracy w innym kraju UE|Darmowe zakupy w całej Europie|Płacenie euro w każdym sklepie w UE',3,'Można podróżować, uczyć się i pracować w innych krajach Unii. Tylko część państw UE używa euro.')
+pair('Dopasuj symbole do wspólnoty.','Mazurek Dąbrowskiego~Polska|Melodia Ody do radości~Unia Europejska|Syrenka~Warszawa','Kraj, europejska wspólnota państw i miasto mają własne symbole.')
+flash('Wymień i opisz symbole Polski.','Biel nad czerwienią na fladze. Orzeł Biały w złotej koronie na czerwonym tle w godle. Hymn to Mazurek Dąbrowskiego.')
+flash('Kto napisał słowa hymnu? Kiedy?','Józef Wybicki w 1797 roku. Mazurek Dąbrowskiego został oficjalnym hymnem w 1927 roku. Barwy narodowe przyjęto w 1831 roku.')
+flash('Co obchodzimy 2 i 3 maja?','2 maja jest Dzień Flagi RP. Dzień później upamiętniamy uchwalenie Konstytucji 3 maja w 1791 roku.')
+flash('Co łączy daty 11 listopada 1918 i 15 sierpnia 1920?','Polska odzyskała niepodległość po 123 latach zaborów, a dwa lata później obroniła ją w Bitwie Warszawskiej. W sierpniu obchodzimy Święto Wojska Polskiego.')
+flash('Jak zachować się podczas hymnu?','Na apelu przerwij rozmowę, stań prosto, jeśli możesz, i opuść ręce wzdłuż ciała. Hymn towarzyszy też uroczystościom państwowym i sportowym.')
+flash('Kiedy Polska weszła do UE i co to daje?','1 maja 2004 roku. UE to wspólnota 27 państw. Łatwiej w niej podróżować, uczyć się, mieszkać i pracować. Nie wszystkie kraje używają euro.')
+flash('Jak rozpoznać symbole UE?','Na niebieskiej fladze 12 złotych gwiazd tworzy krąg jedności. Hymnem jest melodia Ody do radości z IX Symfonii Ludwiga van Beethovena.','eu')
+flash('Wyzwanie dodatkowe. Znasz trzy inne święta państwowe?','14 kwietnia wspominamy chrzest Polski, 1 sierpnia wybuch powstania warszawskiego, a 27 grudnia zwycięskie powstanie wielkopolskie.')
+t=0;
+q('Babcia opowiada o swojej przeprowadzce. Co najlepiej pomoże poznać jej wspomnienia?','Co najbardziej zapamiętałaś z pierwszego dnia w nowym domu?|Czy pamiętasz przeprowadzkę?|Czy nowy dom miał drzwi?','Pierwsze pytanie zachęca do opowieści. Na dwa pozostałe wystarczy odpowiedzieć „tak” albo „nie”.')
+t=1;
+pair('Znajdź znaczenia trzech pojęć z powtórzenia.','Legenda~Opowieść łącząca fakty i fantazję|Miejsce pamięci narodowej~Upamiętnia ważne osoby lub wydarzenia w dziejach kraju|Genealogia~Badanie dziejów rodzin','W legendach szukamy prawdy i fantazji, przy pomniku wspominamy przeszłość, a w genealogii badamy więzi rodzinne.')
+t=2;
+q('Na której mapie znajdziesz granice województwa łódzkiego?','Na mapie podziału administracyjnego Polski|Na mapie tradycyjnych potraw|Na planie ulic Łodzi','Na stronie 45 odszukaj Łódź i prześledź granicę województwa wokół niej. Jego obszar sięga daleko poza miasto.')
+t=3;
+pair('Dopasuj hasła z powtórzenia działu.','Państwo~Ma terytorium, granice, ludność, władzę i prawo|Symbole państwowe~Barwy, godło i hymn|Naród~Ludzi łączy poczucie wspólnoty i wspólna kultura','Państwo ma swoje symbole. Naród tworzą ludzie odczuwający więź ze sobą, również poza granicami państwa.')
+t=4;
+q('Polska szkoła organizuje obchody 11 listopada. Dlaczego wszyscy razem śpiewają hymn?','Żeby wyrazić więź ze wspólnotą i uczcić odzyskanie niepodległości|Żeby uczcić wstąpienie Polski do Unii Europejskiej|Żeby wspomnieć uchwalenie Konstytucji 3 maja','Wspólny śpiew łączy uczestników. 11 listopada wspominamy powrót Polski na mapę Europy w 1918 roku.')
+const icons={go:'M4 12h16m-7-7 7 7-7 7',back:'M20 12H4m7-7-7 7 7 7',tick:'m4 12 5 5 11-11',no:'M5 5l14 14M5 19 19 5',learn:'M3 4q6-2 9 2 3-4 9-2v15q-6-2-9 2-3-4-9-2ZM12 6v14',play:'M4 20v-6a4 4 0 0 1 4-4h7M12 6l4 4-4 4M19 3v18',card:'M10 5 4 3 1 17l5 1M9 5h12v16H9ZM13 10h4m-4 5h4',test:'M8 5H4v16h16V5h-4M8 3h8v4H8zM8 14l3 3 5-6',stamp:'M5 20h14M3 17h18v-3c0-2-6-1-6-5 0-2 1-2 1-4a4 4 0 0 0-8 0c0 2 1 2 1 4 0 4-6 3-6 5Z',redo:'M3 5v6h6M3 11a9 9 0 1 1 2 7',star:'m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',pause:'M8 5v14m8-14v14'};
+function icon(name,cl=''){return `<svg class="ic ${cl}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[name]}"/></svg>`}
+const compass='<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#133b45"/><circle cx="22" cy="22" r="16" stroke="#fdd074" stroke-dasharray="2 4.28" stroke-width="3"/><path fill="#fff5ce" d="M33 10 17 18 11 34 27 26Z"/><path fill="#f0643c" d="M33 10 17 18 27 26Z"/><circle cx="22" cy="22" r="3" fill="#133b45"/></svg>';
+function badge(i){
+ let ink=['#145f54','#a84328','#1e6688','#57488d','#a12d42'][i];
+ let art=[
+ '<path fill="#a76b43" d="M43 77l4-23-14-14 3-3 13 10 5-17 4 1-3 26 6 20z"/><path fill="#258675" d="M48 53Q25 66 22 47Q18 34 32 30Q32 17 47 19Q64 12 68 33Q82 34 78 49Q77 63 55 58L54 46Z"/><circle cx="40" cy="30" r="11" fill="#69b670"/><path d="M29 78h44M50 71V50l-12-9m12 14 14-14" stroke="#603d2c" fill="none" stroke-width="4"/>',
+ '<path fill="#fff9de" d="M20 47h60v30H20z"/><path fill="#d87343" d="M15 49 34 29 51 49M45 49 65 29 85 49"/><path fill="#f7b348" d="M38 40h23v37H38z"/><path d="m35 40 14-23 15 23" fill="#bd4b2f"/><path d="M26 56v9m45-9v9m-22-3v15" stroke="#233f54" stroke-width="7"/><circle cx="49" cy="49" r="6" fill="#fffae5"/>',
+ '<path d="m14 36 23-8 24 8 24-8v41l-24 8-24-8-23 8Z" fill="#fffbe3" stroke="#255874" stroke-width="3"/><path fill="#66bca4" d="m18 48 18-16 3 32-21 8zm44-8 19-8v19L62 70z"/><path d="M50 63Q18 25 50 21Q82 25 50 63" fill="#e24f32"/><circle cx="50" cy="37" r="7" fill="white"/>',
+ '<path d="M16 40 50 20 84 40Z" fill="#534c87"/><path d="M20 44h60v6H20zm0 24h60v5H20zm-5 8h70v5H15z" fill="#302d5b"/><path d="M28 50v18m15-18v18m14-18v18m15-18v18" stroke="#837bb7" stroke-width="8"/><circle cx="50" cy="32" r="4" fill="#ffcd5c"/>',
+ '<path d="M30 22v59" stroke="#503642" stroke-width="5"/><path d="M32 25q12-6 25 0t24 0v34q-11 6-24 0t-25 0" fill="#fff"/><path d="M32 42q12-6 25 0t24 0v17q-11 6-24 0t-25 0" fill="#df2649"/><circle cx="30" cy="21" r="4" fill="#d88826"/>'
+ ][i];
+ return `<svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="${['#d7f0d7','#ffe1b6','#cde7ee','#e1dcf8','#f8d8d1'][i]}" stroke="${ink}" stroke-width="2.5"/><circle cx="50" cy="50" r="41.5" stroke="${ink}" stroke-dasharray="2 4" stroke-width="2" fill="none"/>${art}</svg>`
+}
+function landscape(){
+ const pine=(x,y,k,c)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0 0-17 32-10 30-23 52-13 50-30 78H30L13 50 23 52 10 30 17 32Z" fill="${c}"/>`;
+ const forest=(x,y,n,c,k=1)=>Array.from({length:n},(_,i)=>pine(x+i*18,y-Math.sin(i*.7)*11,k*(.6+(i*7%11)/20),c)).join('');
+ const house=(x,y,w,h,c,roof)=>`<g transform="translate(${x} ${y})"><path d="M0 0h${w}v${h}H0z" fill="${c}"/><path d="M-3 1l8-14h${w-10}l8 14" fill="${roof}"/><path d="M${w-7} 0v${h}" stroke="#703f32" stroke-opacity=".22" stroke-width="13"/>${Array.from({length:Math.floor(w/11)},(_,i)=>`<path d="M${6+i*10} 6v7m0 5v7" stroke="#314754" stroke-width="4"/>`).join('')}</g>`;
+ const spire=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><path fill="#ffdb99" d="M-11 0h22v85h-22z"/><path fill="#b56641" d="M2 0h9v85H2z"/><path fill="#21505a" d="M-15 2Q-8-3-9-13T0-33Q10-24 9-13T15 2ZM-1-32v-14h2v14"/><circle cy="-44" r="2" fill="#ca7232"/><path d="M-5 11v12m10-12v12" stroke="#283840" stroke-width="4"/></g>`;
+ return `<svg aria-hidden="true" viewBox="0 0 1000 300" preserveAspectRatio="xMaxYMax slice">
+ <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8ecdd0"/><stop offset=".61" stop-color="#ffe4ab"/></linearGradient><linearGradient id="haze"><stop offset=".16" stop-color="#ffedc5"/><stop offset=".7" stop-color="#ffecc6" stop-opacity="0"/></linearGradient></defs>
+ <path fill="url(#sky)" d="M0 0h1000v300H0z"/><circle cx="823" cy="101" r="70" fill="#ffda7c"/><circle cx="823" cy="101" r="78" fill="none" stroke="#fff4b1" stroke-width="2"/>
+ <g fill="#fffae4"><path d="M469 83q7-15 38-15 24-52 62-14 40-12 57 29Z"/><path d="M856 58q13-12 33-10 34-47 60-8 30-8 48 18Z"/><path d="M692 30q12-9 24-8 19-23 39 0 14-3 32 8Z"/></g>
+ <path fill="#88b3a5" d="M300 190 512 136 551 138 624 101 683 146 744 122 803 153 962 91 1000 107V300H300Z"/>
+ <path fill="#579d91" d="M222 206Q453 124 584 168T888 141L1000 102V300H222Z"/>
+ ${forest(425,148,34,'#397e77',.6)}
+ <path fill="#226862" d="M307 206Q470 139 619 184T1000 153V300H307Z"/>
+ <path fill="#e4b357" d="M520 240Q762 144 961 183L995 235Z"/>
+ <g>${spire(753,119,.75)}${house(775,139,92,55,'#ffdea3','#c64b32') }${spire(856,102,1)}
+ ${house(701,152,58,43,'#ffbf6b','#b14732')}${spire(785,101,1.05)}
+ <path d="M785 55V27" stroke="#30404f" stroke-width="2"/><path fill="#fff" d="M786 27q9-4 20 0t19 0v20q-8 4-19 0t-20 0Z"/><path fill="#da2149" d="M786 37q9-4 20 0t19 0v10q-8 4-19 0t-20 0Z"/>
+ ${[0,1,2,3,4,5,6].map((j)=>house(674+j*35,171+Math.sin(j)*7,34,32,['#fae2ad','#df7850','#ffd071'][j%3],j%2?'#8f392d':'#bf4f30')).join('')}</g>
+ ${forest(881,151,9,'#27695c',.85)}${forest(577,178,8,'#285856',.7)}
+ <path fill="#a7bb6d" d="M150 274Q372 121 601 207T1000 173V310H150Z"/><path fill="#f5c66f" d="M273 245Q491 192 708 232T1000 194V300H273Z"/>
+ <path fill="#80caca" d="M573 212Q884 211 809 235T875 300H565Q656 271 745 251T573 212Z"/><path fill="none" stroke="#fff1bc" stroke-width="3" d="M683 219h62m-24 13h69m-100 36h55m-70 11h29"/>
+ <path fill="#358479" d="M350 230Q540 183 731 300H310ZM751 300Q877 197 1000 194V300Z"/>${forest(926,177,6,'#174d49',1.45)}
+ <path fill="#124b49" d="M844 300q88-61 156-52v52M338 230q209-6 269 70H338Z"/>
+ ${pine(973,97,2.1,'#123f40')}${pine(916,210,1.3,'#133f40')}${pine(523,183,1.6,'#165e52')}${pine(567,228,1,'#174d48')}
+ <path fill="none" stroke="#214b4c" stroke-width="3" stroke-linecap="round" d="M640 58q10-2 16 7 3-10 14-11m9 31q7-2 13 5 4-9 11-9m-92 12q6-1 10 5 4-9 12-9"/>
+ <path fill="url(#haze)" d="M0 0h1000v300H0z"/></svg>`
+}
+const coords=[[137,48],[233,58],[89,118],[224,129],[86,197],[185,234],[154,158]];
+function atlas(mode='atlas',draw=()=>'',key=false){
+ const border=mode==='borders';
+ return `<div class="chart map"><svg viewBox="0 0 320 278" role="img" aria-label="Schemat Polski. Północ u góry."><rect width="320" height="278" rx="18" fill="#d9eff0"/>
+ <path d="M37 58 51 49 90 37 103 28 136 18 153 38 173 35 189 42 261 42 275 54 286 89 282 103 269 115 284 140 280 150 293 174 288 182 302 194 268 226 263 249 237 239 223 232 209 241 188 238 174 252 143 242 139 227 116 218 112 209 99 222 80 203 89 196 63 187 49 188 43 159 32 142 34 122 22 107 34 90Z" fill="#f3da9e" stroke="#226b63" stroke-width="2.5" stroke-linejoin="round"/>
+ <g font-family="Arial" fill="#184457" font-size="12" font-weight="bold"><text x="12" y="21">Bałtyk</text><path d="M302 42V20l-5 9h10l-5-9" stroke="#184457" fill="#184457"/><text x="297" y="15">N</text>
+ ${border?'<text x="206" y="36">Rosja</text><text x="255" y="30">Litwa</text><text transform="translate(304 132)rotate(-90)">Białoruś</text><text transform="translate(276 245)rotate(-47)">Ukraina</text><text x="161" y="267">Słowacja</text><text x="58" y="237">Czechy</text><text transform="translate(17 155)rotate(-90)">Niemcy</text><text x="132" y="129" font-size="18">Polska</text>':coords.map(([x,y],i)=>mode==='atlas'?`<circle cx="${x}" cy="${y}" r="13" fill="#116961"/><text x="${x}" y="${y+5}" font-size="15" text-anchor="middle" fill="white">${i+1}</text>`:'').join('')}
+ </g></svg>${mode==='map'?coords.map(([x,y],i)=>draw(x/3.2,y/2.78,i)).join(''):''}</div>${border?'':mode==='atlas'||key?`<div class="mapkey">${places.map((v,i)=>`<span><b>${i+1}</b> · ${v}</span>`).join('')}</div>`:'<small class="center">Schemat położenia • północ u góry</small>'}`
+}
+const tree=`<div class="chart"><svg viewBox="0 0 324 158" role="img" aria-label="Zofia i Jan są rodzicami Ewy i Adama. Ewa ma dzieci Olę i Leona. Adam ma córkę Igę."><path fill="none" stroke="#50817a" stroke-width="3" d="M122 18H201M162 18V51H98V76M162 51H253V129M98 76V105H50V133M98 105H147V133"/>${[['Zofia',111,18],['Jan',213,18],['Ewa',98,76],['Adam',253,76],['Ola',50,136],['Leon',147,136],['Iga',253,136]].map(([v,x,y],i)=>`<rect x="${x-41}" y="${y-17}" rx="10" width="82" height="34" fill="${i<2?'#ffde98':i<4?'#b8e3cc':'#cee5f2'}"/><text font-weight="bold" font-size="17" text-anchor="middle" x="${x}" y="${y+6}" fill="#173643">${v}</text>`).join('')}</svg></div>`;
+const eu=`<svg style="width:152px;margin:auto" viewBox="0 0 150 100" aria-label="Flaga Unii Europejskiej" role="img"><rect width="150" height="100" fill="#003399"/>${Array.from({length:12},(_,i)=>`<path fill="#fc0" transform="translate(${75+33*Math.cos(i*Math.PI/6)} ${50+33*Math.sin(i*Math.PI/6)})" d="M0-6 1.4-2 5.8-2 2.2.7 3.5 5 0 2.7-3.5 5-2.2.7-5.8-2-1.4-2Z"/>`).join('')}</svg>`;
+const art=k=>k==='tree'?tree:k==='eu'?eu:k?atlas(k):'';
+function flag(n){return `<svg class="flag" viewBox="0 0 80 50"><path fill="${n===1?'#dc143c':'white'}" d="M0 0h80v25H0Z"/><path fill="${['#dc143c','white','#2676c5'][n]}" d="M0 25h80v25H0Z"/></svg>`}
+const root=document.querySelector('#root'),ask=document.querySelector('#ask');
+const appID=location.pathname.match(/\/apps\/([\w-]+)\/?(?:index\.html)?$/)?.[1]||'historia-ojczyzna-4';
+const resumeKey='eduhub:resume:'+appID,key='paszport-ojczyzna:1:'+appID;
+const all=[0,1,2,3,4],modes={train:'Trening',exam:'Klasówka',cards:'Fiszki',retry:'Poprawa',hard:'Trudne fiszki'};
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+let data=get(key)||{done:[],mistakes:[],hard:[],seen:{},last:null},saved=get(resumeKey),g=saved?.schema===1&&saved?.lesson==='paszport1'?saved.game:null;
+let conf,storageOK=true;
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(data));if(g)localStorage.setItem(resumeKey,JSON.stringify({schema:1,lesson:'paszport1',screen:g.end?'result':'play',game:g}));else localStorage.removeItem(resumeKey)}catch{storageOK=false}
+}
+function toggle(a,id,on){let p=a.indexOf(id);if(on&&p<0)a.push(id);if(!on&&p>=0)a.splice(p,1)}
+function shuffle(a){let b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[j],b[i]]=[b[i],b[j]]}return b}
+function count(i){return Math.min(5,data.done.filter(n=>bank[n]?.t===i).length)}
+function stamps(){return all.filter(i=>count(i)===5).length}
+const btn=(label,fn,cl='',attrs='')=>`<button class="${cl}" onclick="${fn}" ${attrs}>${label}</button>`;
+const tick=(a)=>a?icon('tick'):'';
+const track=(n,max)=>`<div class="track"><i style="width:${100*n/max}%"></i></div>`;
+const back=(text='Menu',fn='home()')=>btn(icon('back')+text,fn,'plain');
+const head=(right='',left=back())=>`<nav>${left}<div class="meter">${right}</div></nav>`;
+const tally=()=>icon('stamp')+stamps()+' / 5 pieczątek';
+function page(html,narrow=true,reset=true){
+ const y=window.scrollY;
+ root.innerHTML=(!storageOK?'<p class="warn">Zapis jest niedostępny w tej przeglądarce. Nie zamykaj gry w trakcie rundy.</p>':'')+`<div class="${narrow?'narrow':''}">${html}</div>`;
+ if(reset){window.scrollTo(0,0);let h=root.querySelector('h1,h2');if(h){h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true})}}else window.scrollTo(0,y);
+}
+function home(){
+ let left=`<div class="brand">${compass}Paszport odkrywcy</div>`;
+ let entry=(kind,title,desc,c='')=>btn(icon(kind==='train'?'play':kind==='exam'?'test':'card')+`<span>${title}<small>${desc}</small></span>`+icon('go','go'),`setup('${kind}')`,c);
+ page(head(tally(),left)+(g&&!g.end?`<div class="note">${icon('pause')}<div>${modes[g.mode]} · ${g.index+1} z ${g.qs.length}</div>${btn('Wznów '+icon('go'),'play()','primary')}</div>`:'')+`<section class="hero">${landscape()}<div class="copy"><div class="eyebrow">Historia &nbsp;·&nbsp; Klasa 4 &nbsp;·&nbsp; Dział II</div><h1>Moja mała<br>i wielka ojczyzna</h1><p>${stamps()===5?'Masz komplet pieczątek! Czas na klasówkę.':'Zbierz 5 pieczątek na szlaku historii.'}</p></div></section>
+ <div class="actions">${entry('train','Rozpocznij trening','Wybierz tematy i liczbę zadań','primary')}${entry('cards','Fiszki','Szybka powtórka')}${entry('exam','Klasówka','Wynik na końcu')}</div>
+ ${data.mistakes.length?`<div class="note">${icon('redo')}Do poprawy · ${data.mistakes.length}${btn('Powtórz błędy',"special('retry')",'gold')}</div>`:''}
+ <div class="row"><h2>Twoja trasa</h2>${btn('Jak zdobyć pieczątkę?','help()','plain')}</div>
+ <div class="route">${stops.map((title,i)=>btn(`<span class="num">0${i+1}</span>${badge(i)}<div>${title}<small>${hints[i]}</small></div>${track(count(i),5)}<div class="earn">${count(i)}/5 <span>${count(i)===5?'Zdobyta!':'do pieczątki'}</span>${icon(count(i)===5?'stamp':'go')}</div>`,`setup('train',${i})`,'tile '+(count(i)===5?'earned':''))).join('')}</div>
+ ${data.last?`<div class="row small" style="margin-bottom:12px">Ostatnia klasówka · ${data.last.good} / ${data.last.n}${btn('Zobacz wynik','report(data.last)','plain')}</div>`:''}
+ <div class="foot">${btn(icon('learn')+' Dla dorosłych','adults()','plain')}${btn('Zasady i postępy','help()','plain')}${window.EduHub?.isEduHub?'<a class="plain" style="align-self:center" href="../../">EduHub</a>':''}</div>`,false)
+}
+function help(){page(head(tally())+`<div class="panel stack"><h2>Jak zebrać pieczątki?</h2><p>Rozwiąż poprawnie za pierwszym razem <b>5 różnych zadań</b> z przystanku. Poprawkę możesz zaliczyć w kolejnej rundzie. Raz zdobyta pieczątka zostaje w paszporcie.</p>${stops.map((s,i)=>`<div class="line">${badge(i)}<div class="flex"><b>${s} · ${count(i)}/5</b>${track(count(i),5)}<small>Samodzielnie rozwiązane zadania: ${data.done.filter(id=>bank[id].t===i).length} z ${bank.filter(q=>q.t===i).length}</small></div></div>`).join('')}<h3>Jak liczony jest wynik?</h3><p>Jedno zadanie to jeden punkt za całą poprawną odpowiedź bez pomocy. W treningu poprawiaj do skutku. Zielony oznacza sukces, czerwony błąd, żółty poprawkę lub pokazane rozwiązanie.</p><p>Trudne zadania wrócą w powtórce. Rozwiąż je bez pomocy, żeby zniknęły z listy. Fiszki służą do nauki bez punktów.</p><p class="small">Gra zapisuje postęp w tej przeglądarce. Możesz przerwać rundę przyciskiem Menu. Nowa runda zastąpi poprzednią po potwierdzeniu.</p>${btn('Wróć do gry','home()','primary')}</div>`)}
+function setup(mode,i){
+ conf={mode,topics:i===undefined?all.slice():[i],len:mode==='exam'?15:mode==='cards'?0:i===undefined?10:5};
+ settings()
+}
+function settings(reset=true){
+ const {mode,topics,len}=conf,isCard=mode==='cards',pool=(isCard?cards:bank).filter(x=>topics.includes(x.t)),n=len?Math.min(len,pool.length):pool.length;
+ page(head(tally())+`<div class="panel stack"><div class="eyebrow">Ułóż swoją trasę</div><h2>${modes[mode]}</h2><p class="sub">${mode==='exam'?'Bez podpowiedzi i bez limitu czasu. Po ostatnim zadaniu zobaczysz wynik, odpowiedzi i wyjaśnienia.':isCard?'Spróbuj odpowiedzieć z pamięci. Odkryj kartę i zdecyduj, czy chcesz ją powtórzyć.':'Po każdej odpowiedzi dostaniesz wyjaśnienie. Możesz poprawiać błędy i odkrywać rozwiązania.'}</p>
+ ${isCard&&data.hard.length?btn('Tylko trudne fiszki ('+data.hard.length+')',"special('hard')",'gold'):''}
+ <div class="row"><h3>Tematy</h3>${btn(topics.length===5?'Odznacz wszystkie':'Zaznacz wszystkie','conf.topics=conf.topics.length===5?[]:all.slice();settings(false)','plain')}</div>
+ <div class="selects">${stops.map((s,i)=>btn(badge(i)+s+tick(topics.includes(i)),`toggle(conf.topics,${i},!conf.topics.includes(${i}));settings(false)`,'choice',`aria-pressed="${topics.includes(i)}"`)).join('')}</div>
+ <h3>${isCard?'Liczba fiszek':'Liczba zadań'}</h3>
+ <div class="chips">${[5,10,15,20,0].map(x=>btn(x||'Wszystkie',`conf.len=${x};settings(false)`,'choice',`aria-pressed="${x===len}" ${x>pool.length?'disabled':''}`)).join('')}</div>
+ ${btn(n?'Zaczynam · '+n+' '+icon('go'):'Wybierz przynajmniej jeden temat','begin()','primary big full',n?'':'disabled')}
+ <small>${isCard?'Fiszki nie wpływają na wynik.':'Każdy wybrany temat pojawi się w rundzie.'} W wybranym zakresie jest ${pool.length} ${isCard?'kart.':'zadań.'}</small></div>`,true,reset)
+}
+function replace(fn){
+ if(!g||g.end)return fn();
+ document.querySelector('#yes').onclick=()=>{ask.close();fn()};ask.showModal()
+}
+function begin(){
+ const {mode,topics,len}=conf,source=mode==='cards'?cards:bank;
+ let buckets=topics.map(t=>{let ids=shuffle(source.map((q,id)=>({q,id})).filter(x=>x.q.t===t).map(x=>x.id));
+ if(mode!=='cards')ids.sort((a,b)=>(data.seen[a]||0)-(data.seen[b]||0));
+ if(mode==='exam'){
+ let first=ids.find(i=>['tree','map'].includes(bank[i].art||bank[i].kind)||bank[i].kind==='pair'&&t===1||bank[i].kind==='many'&&t===3||['pair','order','flag'].includes(bank[i].kind)&&t===4);
+ if(first!==undefined)ids.unshift(...ids.splice(ids.indexOf(first),1))
+ }
+ return ids});
+ const ids=[];while(buckets.some(z=>z.length)&&(!len||ids.length<len))for(let b of shuffle(buckets))if(b.length&&(!len||ids.length<len))ids.push(b.shift());
+ replace(()=>start(mode,ids))
+}
+function special(mode){const a=mode==='retry'?data.mistakes:data.hard;if(a.length)replace(()=>start(mode,shuffle(a)))}
+function start(mode,qs){
+ g={mode,qs,index:0,results:[],initial:all.map(count)};
+ init()
+}
+const flashMode=()=>['hard','cards'].includes(g.mode),exam=()=>g.mode==='exam';
+const current=()=>bank[g.qs[g.index]];
+function init(){
+ g.sel=[];g.fail=false;g.verdict='';g.left=null;g.face=false;g.tries=0;
+ if(!flashMode()){
+ const q=current(),indices=q.values.map((_,i)=>i);
+ g.opts=shuffle(indices);g.rows=shuffle(indices);
+ if((q.kind==='order'||q.kind==='build')&&g.opts.join()===indices.join())g.opts.push(g.opts.shift());
+ if(q.kind==='pair'&&g.opts.join()===g.rows.join())g.opts.push(g.opts.shift());
+ }
+ play(true)
+}
+const nice=(q,i)=>q.values[i].replace('~',' → ');
+function solution(q,sel=null){
+ const a=sel||Array.from({length:q.n},(_,i)=>i);
+ if(q.kind==='build')return ['Babcia','Mama Oli','Kuzynka Oli','Córka Ewy'].map((v,i)=>v+' – '+q.values[a[i]]).join(' · ');
+ if(q.kind==='pair')return a.map((v,i)=>q.values[i].split('~')[0]+' → '+q.values[v].split('~')[1]).join(' · ');
+ if(q.kind==='map')return (places.indexOf(q.values[a[0]])+1)+' · '+q.values[a[0]];
+ return a.map(i=>nice(q,i)).join(q.kind==='order'?' → ':' • ')
+}
+function complete(q){return g.sel.filter(x=>x!=null).length===q.n}
+function correct(q){return complete(q)&&g.sel.every((v,i)=>q.kind==='many'?v<q.n:i===v)}
+function choice(i){
+ if(g.verdict||flashMode())return;
+ let q=current(),s=g.sel;
+ if(q.kind==='pair'){
+ if(g.left===null){let ix=s.indexOf(i);if(ix>=0){s[ix]=null;g.left=ix} else return}
+ else{let old=s.indexOf(i);if(old>=0)s[old]=null;s[g.left]=i;g.left=null}
+ }else if(['many','order','build'].includes(q.kind)){
+ if(s.includes(i))s.splice(s.indexOf(i),1);
+ else if(s.length<q.n)s.push(i);
+ else return
+ }else g.sel=[i];
+ play()
+}
+function pickLeft(i){if(g.verdict)return;g.left=g.left===i?null:i;play()}
+function clearChoice(){g.sel=[];g.left=null;play()}
+function check(reveal=false){
+ const q=current();if(reveal ? exam()||!g.fail : g.verdict||!complete(q))return;
+ const good=!reveal&&correct(q);
+ if(!exam()&&!good&&!reveal){g.tries++;g.fail=true;g.verdict='bad';toggle(data.mistakes,q.id,true);play();focusFeedback();return}
+ if(g.verdict&&g.verdict!=='bad')return;
+ const status=reveal?'shown':good?(g.fail?'fixed':'ok'):'miss';
+ const r={id:q.id,status,sel:g.sel.slice(),tries:g.tries};
+ g.results.push(r);
+ if(!exam())record(r);
+ if(exam()){next();return}
+ g.verdict=status;play();focusFeedback()
+}
+function focusFeedback(){let el=document.getElementById('feedback');if(el)el.scrollIntoView({block:'nearest'})}
+function record(r){
+ data.seen[r.id]=(data.seen[r.id]||0)+1;
+ if(r.status==='ok')toggle(data.done,r.id,true);
+ toggle(data.mistakes,r.id,r.status!=='ok')
+}
+function fix(){const q=current();g.verdict='';g.left=null;
+ if(q.kind==='pair')g.sel=g.sel.map((v,i)=>i===v?v:null);
+ else if(q.kind==='many')g.sel=g.sel.filter(i=>i<q.n);
+ else if(['build','order'].includes(q.kind))g.sel=[];
+ else g.sel=[];
+ play(true)
+}
+function next(){
+ if(g.index+1<g.qs.length){g.index++;init();return}
+ g.end=true;
+ if(exam()){g.results.forEach(record);data.last={good:g.results.filter(r=>r.status==='ok').length,n:g.results.length,results:g.results,initial:g.initial}}
+ save();report(g)
+}
+function flashMark(hard){
+ if(!g.face)return;g.face=false;
+ const id=g.qs[g.index];toggle(data.hard,id,hard);g.results.push({id,status:hard?'hard':'ok'});next()
+}
+function play(reset=false){
+ if(!g)return home();if(g.end)return report(g);
+ save();
+ const i=g.index,id=g.qs[i],isFlash=flashMode(),q=(isFlash?cards:bank)[id],ver=g.verdict;
+ let header=head(modes[g.mode]+' · '+(i+1)+' / '+g.qs.length,back('Menu'));
+ let top=`<div class="stack">${track(i+(ver&&ver!=='bad'?1:0),g.qs.length)}<div class="row"><div class="eyebrow">${stops[q.t]}</div><span class="score">${exam()||isFlash?'s. '+pages[q.t]:g.results.filter(r=>r.status==='ok').length+' pkt · błędy '+(g.results.filter(r=>r.status!=='ok').length+(ver==='bad'?1:0))}</span></div>`;
+ if(isFlash){page(header+top+`<div class="panel stack"><div class="fcard"><div class="center">${badge(q.t)}</div><h2>${q.a}</h2>${g.face?art(q.art)+`<p>${q.b}</p>`:'<div class="sub">Najpierw odpowiedz na głos.</div>'}</div>${g.face?`<div class="line">${btn(icon('redo')+' Powtórzę','flashMark(true)','flex gold')}${btn(icon('tick')+' Umiem','flashMark(false)','primary flex')}</div>`:btn('Odkryj odpowiedź','g.face=true;play()','primary big')}</div></div>`,true,reset);return}
+ let info=({many:'Zaznacz odpowiedzi ('+g.sel.length+' z '+q.n+').',order:'Klikaj po kolei. Kliknij ponownie, aby wycofać wybór.',pair:g.left===null?'Wybierz pole po lewej, a potem jego parę po prawej.':'Teraz wybierz pasujące pole po prawej.',map:'Dotknij odpowiedniego numeru.',build:'Wstawiaj imiona w kolejności numerów. Kliknij ponownie, aby cofnąć.',flag:'Dotknij jednej flagi.'})[q.kind]||'Wybierz jedną odpowiedź.';
+ let actions='';
+ if(!ver)actions=`<div class="line">${['pair','build','order','many'].includes(q.kind)?btn('Wyczyść','clearChoice()',''):''}${btn(exam()?(i===g.qs.length-1?'Zakończ klasówkę':'Zapisz i dalej'):'Sprawdź','check()','flex primary big',complete(q)?'':'disabled')}</div>${g.fail?btn('Pokaż rozwiązanie','check(true)','plain'):''}`;
+ else if(ver==='bad')actions=`<div class="stack" id="feedback" aria-live="polite"><div class="wrong"><b>Spróbuj jeszcze raz.</b> ${['pair','many'].includes(q.kind)?'Zachowam poprawne odpowiedzi. Popraw te zaznaczone na czerwono.':'Sprawdź jeszcze raz polecenie albo odkryj odpowiedź.'}</div><div class="line">${btn('Popraw','fix()','primary flex') }${btn('Pokaż odpowiedź','check(true)','flex')}</div></div>`;
+ else actions=`<div class="stack" id="feedback" aria-live="polite"><div class="details ${ver==='ok'?'ok':'answer'}"><b>${ver==='ok'?'Brawo! +1 punkt':ver==='fixed'?'Udało się poprawić!':'Rozwiązanie'}</b>${ver==='shown'?solution(q)+'<br>':''}${q.why}</div>${btn((i+1===g.qs.length?'Zobacz wynik':'Dalej')+icon('go'),'next()','primary big')}</div>`;
+ page(header+top+`<div class="panel stack ${ver?'locked':''}"><h2 class="question">${q.prompt}</h2>${!ver?`<div class="sub">${info}</div>`:''}${art(q.art)}${options(q)}${actions}</div></div>`,true,reset)
+}
+function options(q){
+ const v=g.verdict,s=g.sel,disable=v?'disabled':'';
+ const color=(sel,correct)=>!v?(sel?'sel':''):v==='shown'?(correct?'answer':''):sel?(!correct?'wrong':v==='fixed'?'answer':'ok'):'';
+ const token=x=>`<span class="token">${x}</span>`;
+ if(q.kind==='map')return atlas('map',(x,y,i)=>{
+ const j=q.values.indexOf(places[i]);return btn(i+1,`choice(${j})`,color(s.includes(j),j===0),`style="left:${x}%;top:${y}%" aria-pressed="${s.includes(j)}" ${disable}`)
+ },v&&v!=='bad');
+ if(q.kind==='pair'){
+ const row=i=>g.rows.indexOf(i)+1;
+ const left=i=>{let chosen=s[i]!=null;return btn(token(row(i))+q.values[i].split('~')[0],`pickLeft(${i})`,v?color(chosen,s[i]===i||v==='shown'):g.left===i?'sel':chosen?'paired':'',disable)};
+ const right=j=>{let i=s.indexOf(j),chosen=i>=0;return btn(token(v==='shown'?row(j):chosen?row(i):'·')+q.values[j].split('~')[1],`choice(${j})`,v?color(chosen,i===j||v==='shown'):chosen?'paired':'',disable)};
+ return `<div class="pair"><div>${g.rows.map(left).join('')}</div><div>${g.opts.map(right).join('')}</div></div>`
+ }
+ let build='';
+ if(q.kind==='build'){
+ const box=(i,x,y,label)=>`<rect x="${x-47}" y="${y-16}" width="94" height="32" fill="#d5edde" rx="8"/><text x="${x}" y="${y+5}" font-size="15" font-weight="bold" text-anchor="middle" fill="#153444">${label||((i+1)+'. '+(v==='shown'?q.values[i]:q.values[s[i]]||'…'))}</text>`;
+ build=`<div class="chart"><svg viewBox="0 0 310 144"><path d="M155 20v24H73v80M155 44h82v80" fill="none" stroke="#36796b" stroke-width="3"/>${box(0,155,17)}${box(1,73,71)}${box(0,237,71,'Brat Ewy')}${box(3,73,126)}${box(2,237,126)}</svg></div>`
+ }
+ const ordered=['build','order'].includes(q.kind);
+ return build+`<div class="${q.kind==='flag'?'flaggrid':'options'}">${g.opts.map((j,pos)=>{
+ let active=s.includes(j),right=ordered?(v==='shown'||s[j]===j):j<q.n;
+ let nr=ordered?(v==='shown'?j+1:active?s.indexOf(j)+1:'·'):q.kind==='many'?(v==='shown'?right:active)?'✓':'·':'ABCD'[pos];
+ let content=q.kind==='flag'?flag(j):token(nr)+q.values[j];
+ return btn(content,`choice(${j})`,'option '+color(active,right),`${disable} aria-pressed="${active}" aria-label="${q.values[j]}"`)
+ }).join('')}</div>`
+}
+function report(r){
+ const a=r.results,n=a.length,good=a.filter(x=>x.status==='ok').length,bad=n-good,cardsOnly=['cards','hard'].includes(r.mode);
+ const fresh=all.filter(i=>r.initial[i]<5&&count(i)===5&&a.some(z=>bank[z.id]?.t===i&&z.status==='ok'));
+ const repeat=a.filter(x=>x.status!=='ok').map(x=>x.id);
+ let title=bad===0?'Bez błędów!':good/n>=.75?'Świetna robota!':'Runda ukończona!';
+ let html=`<div class="panel stack"><div class="eyebrow">${modes[r.mode]||'Klasówka'} · wynik</div><h2>${cardsOnly?'Powtórka zakończona':title}</h2><h3>${good} / ${n} ${cardsOnly?'umiem':'pkt · '+Math.round(100*good/n)+'%'}</h3>${track(good,n)}
+ <p>${cardsOnly?'Do powtórki w tej rundzie: '+bad:'Samodzielnie: '+good+' · Do powtórki: '+bad+(r.mode==='train'||r.mode==='retry'?' · Poprawione: '+a.filter(x=>x.status==='fixed').length+' · Pokazane: '+a.filter(x=>x.status==='shown').length:'')}</p>
+ ${!cardsOnly&&fresh.length&&r===g?`<div class="ok"><b>Zdobyte pieczątki</b>${fresh.map(i=>`<div class="line">${badge(i)}${stops[i]}</div>`).join('')}</div>`:''}
+ ${bad?btn(icon('redo')+(cardsOnly?'Powtórz trudne':'Przećwicz błędy')+' ('+bad+')',`replace(()=>start('${cardsOnly?'hard':'retry'}',shuffle([${repeat.join(',')}])))`,'gold big'):''}
+ ${btn('Wróć do menu','home()','primary')}
+ ${cardsOnly?'':`<h3>Wyniki według tematów</h3>${all.map(i=>{let ids=a.filter(x=>bank[x.id].t===i);return ids.length?`<div class="row"><span>${stops[i]}</span><b>${ids.filter(x=>x.status==='ok').length} / ${ids.length}</b></div>`:''}).join('')}
+ <h3>Sprawdź odpowiedzi</h3><span class="small">Dotknij pytania, aby zobaczyć wyjaśnienie.</span>${a.map((x,i)=>{let q=bank[x.id],ok=x.status==='ok';return `<details class="${ok?'ok':x.status==='miss'?'wrong':'answer'}"><summary>${i+1}. ${q.prompt} · ${({ok:'dobrze',fixed:'poprawione',shown:'pokazane',miss:'błąd'})[x.status]}</summary>${art(q.art)}${q.kind==='map'?atlas():''}${x.status==='miss'?`<p>Twój wybór: ${solution(q,x.sel)}</p>`:''}<p><b>${solution(q)}</b></p><p>${q.why}</p><small>Podręcznik, s. ${pages[q.t]}</small></details>`}).join('')}`}
+ </div>`;
+ page(head(tally())+html)
+}
+const talks=[
+ ['Jak na podstawie pamiątki poznać historię rodziny i kraju?','Na świadectwie dziadka znajdę dawną nazwę szkoły i datę. Zapytam, jak wyglądała nauka. Porównam jego relację z kroniką szkolną. Jedna historia nie mówi jeszcze, jak żyli wszyscy.'],
+ ['Narysuj drzewo z trzema pokoleniami. Dodaj kuzyna lub kuzynkę.','U góry można umieścić parę dziadków, niżej ich córkę i syna, na dole dzieci obojga. Dzieci rodzeństwa są kuzynostwem. Wystarczą wymyślone imiona.'],
+ ['Co odróżnia Twoją małą ojczyznę od innych miejsc?','Przykład z Łodzi. Zespoły dawnych fabryk przypominają o przemyśle włókienniczym. Przy Piotrkowskiej stoi Ławeczka Tuwima. Można też opowiedzieć o miejscach ważnych dla rodziny.'],
+ ['Opowiedz legendę spoza swojego regionu i oddziel fakty od fantazji.','Kraków. W jednej z wersji sprytny szewczyk podsunął smokowi owczą skórę z siarką. Smok pił wodę z Wisły, aż pękł. Wisła i Wawel istnieją, a smok jest wymyślony.'],
+ ['Jak powstają różnice między regionami? Podaj dwie przyczyny.','Na wybrzeżu łatwiej było łowić ryby, w górach hodować owce. Z kolei kontakt z sąsiadami sprzyjał wymianie słów, przepisów i zwyczajów.'],
+ ['Pokaż na mapach na s. 39 i 45 swoją okolicę oraz województwo. Czym różnią się mapy?','Na pierwszej mapie szukam krain historyczno-geograficznych, na drugiej jednostek administracyjnych. Łódź jest stolicą województwa łódzkiego w środkowej Polsce. Następnie poproś o wskazanie sąsiadów Polski.'],
+ ['Jak odróżnisz państwo, naród i obywatelstwo?','Państwo ma granice, terytorium, ludność, władzę i prawo. Naród łączy m.in. poczucie wspólnoty i kultura. Obywatelstwo określa więź prawną z państwem, więc narodowość i obywatelstwo mogą być różne.'],
+ ['Dlaczego okazujemy szacunek symbolom? Co może zmienić wygląd godła lub kalendarz świąt?','Symbole pomagają poczuć więź z ludźmi i pamiętać o wspólnej historii. Zmiany ustroju lub ważne wydarzenia mogą spowodować przyjęcie nowych symboli albo ustanowienie święta.'],
+ ['Które święta z podręcznika kojarzysz z latami 1791, 1918 i 1920?','3 maja przypomina o konstytucji z 1791 r., 11 listopada o niepodległości z 1918 r., a 15 sierpnia o zwycięstwie w 1920 r. Poproś też o odróżnienie Dnia Flagi od święta 3 maja.'],
+ ['Jak wytłumaczyć młodszemu dziecku, czym jest UE?','To wspólnota 27 państw, które razem podejmują wiele decyzji. Polska należy do niej od 2004 r. Możemy łatwiej podróżować, uczyć się i pracować w innych krajach Unii. Krąg 12 gwiazd symbolizuje jedność.']
+];
+function adults(){
+ const links=[
+ ['Wymagania edukacyjne WSiP · PDF, s. 3–4','https://cms-v1-files.superszkolna.pl/sites/930/cms/szablony/109561/pliki/historia__klasa_4.pdf#page=3'],
+ ['WSiP · opis cyklu i pomoce dla nauczyciela','https://wsip.pl/oferta/cykle/szkola-podstawowa-4-8/historia/odkrywamy-historie-klasa-4/'],
+ ['WSiP · podgląd poradnika nauczyciela','https://wsip.pl/upload/2026/04/WSiP_Flipbook_Odkrywamy_historie_kl_4_poradnik/index.html'],
+ ['EDURANGA · dostęp do materiałów po zalogowaniu','https://wsip.pl/pomoc/logowanie/'],
+ ['Łódź · Galeria Wielkich Łodzian','https://lodz.travel/turystyka/co-zobaczyc/ulica-piotrkowska/galeria-wielkich-lodzian/'],
+ ['Biblioteka wojewódzka · legenda o nazwie Łodzi','https://bip.wimbp.lodz.pl/tropem-fabuly/punkty/info/1132'],
+ ['Poznań · tradycja rogali świętomarcińskich','https://www.gov.pl/web/ijhars/dzien-sw--marcina-rogalem-sie-zaczyna'],
+ ['Ministerstwo Kultury · wykaz świąt','https://www.gov.pl/web/kultura/obowiazek-wywieszania-flagi-panstwowej-rp'],
+ ['Unia Europejska · symbole','https://european-union.europa.eu/principles-countries-history/symbols_pl']
+ ];
+ page(head('WSiP · Reforma 26')+`<div class="panel stack"><h2>Dla rodziców i nauczycieli</h2><p>„Odkrywamy historię” 4, dział II, lekcje 5–7 i powtórzenie, s. 31–52. Gra zawiera ${bank.length} autorskich zadań i ${cards.length} fiszki. Łódź służy jako przykład. Schemat z punktami pomaga ćwiczyć położenie, a dokładne granice sprawdźcie w podręczniku.</p>
+ <div class="ok"><b>Plan na trzy krótkie spotkania</b><p>1. Zacznijcie od 5 fiszek i drzewa rodzinnego. Dziecko najpierw odpowiada z pamięci.</p><p>2. Następnego dnia zróbcie 10 zadań i przejdźcie przez mapę. Poproś o uzasadnienie jednej odpowiedzi.</p><p>3. Przed klasówką wybierzcie 15 pytań ze wszystkich tematów. Obejrzyjcie wynik przy każdym przystanku i wróćcie tylko do błędów.</p></div>
+ <h3>Rozmowa przed klasówką</h3><p>Wybierz 2–3 pytania. Za pełną odpowiedź uznaj trafne wyjaśnienie własnymi słowami i przykład. Po dotknięciu pytania zobaczysz przykładową odpowiedź.</p>
+ ${talks.map(([a,b],i)=>`<details><summary>${i+1}. ${a}</summary><p>${b}</p></details>`).join('')}
+ <div class="line noprint">${btn('Drukuj pytania','printTalks(false)','flex')}${btn('Drukuj z odpowiedziami','printTalks(true)','flex')}</div>
+ <section class="stack noprint"><h3>Materiały dla nauczyciela</h3><p class="small">Linki wymagają internetu. Wymagania opisują umiejętności zalecane do tego działu. Zadania w grze są własne, a zakres szkolnej klasówki ustala nauczyciel.</p>${links.map(([label,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join('')}${btn('Wróć','home()','primary')}</section></div>`)
+}
+function printTalks(answers){
+ const old=root.innerHTML;
+ root.innerHTML=`<div class="stack"><h2>Moja mała i wielka ojczyzna</h2><p>Historia · klasa 4 · dział II · ${answers?'Przykładowe odpowiedzi':'Pytania do rozmowy'}</p>${talks.map(([q,a],i)=>`<div style="break-inside:avoid"><b>${i+1}. ${q}</b>${answers?'<p>'+a+'</p>':'<p style="height:34px;border-bottom:1px dotted"></p>'}</div>`).join('')}</div>`;window.print();root.innerHTML=old
+}
+save();
+if(location.hash==='#przywroc-lekcje'&&g&&!g.end)play(true);else home();
+</script>
+</body></html>

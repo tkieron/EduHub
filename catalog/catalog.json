@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "tkieron/EduHub",
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-13",
   "apps": [
     {
       "id": "okiem-badacza",
@@ -110,7 +110,18 @@
       "html": "catalog/apps/klasowka-w-swiecie-liczb/1.1.0/index.html",
       "sha256": "57b15f45f0c3e0cc6ac2f9a7e043ca8a6f60b2c4f1a0f8ad08aaac1bca0fc9a3",
       "sizeBytes": 64309
+    },
+    {
+      "id": "paszport-ojczyzna",
+      "name": "Moja mała i wielka ojczyzna",
+      "version": "1.0",
+      "grade": "4",
+      "subject": "Historia",
+      "icon": "🧭",
+      "description": "Dział II · Paszport odkrywcy. 100 zadań, 33 fiszki, drzewo rodzinne, mapa, symbole i święta. Trening, próbna klasówka i poprawa błędów.",
+      "html": "catalog/apps/paszport-ojczyzna/1.0/index.html",
+      "sha256": "9df165e538d5fc4ba9f53ec1b4cb62ce5ad864efa9f48f2c84db825523921a74",
+      "sizeBytes": 75033
     }
   ]
 }
-
