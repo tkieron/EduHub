@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "tkieron/EduHub",
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-14",
   "apps": [
     {
       "id": "okiem-badacza",
@@ -122,6 +122,18 @@
       "html": "catalog/apps/paszport-ojczyzna/1.0/index.html",
       "sha256": "9df165e538d5fc4ba9f53ec1b4cb62ce5ad864efa9f48f2c84db825523921a74",
       "sizeBytes": 75033
+    },
+    {
+      "id": "lowca-nut",
+      "name": "Łowca nut",
+      "version": "1.0",
+      "grade": "4",
+      "subject": "Muzyka",
+      "icon": "🎵",
+      "description": "Podpisuj nuty i zaznaczaj je na pięciolinii. Ćwicz nazwy literowe i solmizacyjne gamy C-dur. Posłuchaj dźwięków i powtórz trudne zadania.",
+      "html": "catalog/apps/lowca-nut/1.0/index.html",
+      "sha256": "6799f0890ad9ab5310d27ffd9afa5887ef5f50b8bf7f6e137da623ad48fa33f6",
+      "sizeBytes": 102386
     }
   ]
 }
