@@ -134,6 +134,18 @@
       "html": "catalog/apps/lowca-nut/1.1/index.html",
       "sha256": "ac3b59ff13474011218e68029d434ee681f69533dbdd9d63267c966b6e87c55f",
       "sizeBytes": 105474
+    },
+    {
+      "id": "tropiciele-katow",
+      "name": "Tropiciele kątów",
+      "version": "1.0",
+      "grade": "4",
+      "subject": "Matematyka",
+      "icon": "🦊",
+      "description": "Przygotuj się do warsztatów. Nazywaj, mierz i rysuj kąty na interaktywnym kątomierzu. 30 zadań, zegary, obroty i powtórka trudnych zadań.",
+      "html": "catalog/apps/tropiciele-katow/1.0/index.html",
+      "sha256": "6422cdf240c33fc6b6e1e0bd54f09aeefb55a8bb215ba69b7c397a3406e541d4",
+      "sizeBytes": 116067
     }
   ]
 }
