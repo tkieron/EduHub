@@ -126,14 +126,14 @@
     {
       "id": "lowca-nut",
       "name": "Łowca nut",
-      "version": "1.0",
+      "version": "1.1",
       "grade": "4",
       "subject": "Muzyka",
       "icon": "🎵",
-      "description": "Podpisuj nuty i zaznaczaj je na pięciolinii. Ćwicz nazwy literowe i solmizacyjne gamy C-dur. Posłuchaj dźwięków i powtórz trudne zadania.",
-      "html": "catalog/apps/lowca-nut/1.0/index.html",
-      "sha256": "6799f0890ad9ab5310d27ffd9afa5887ef5f50b8bf7f6e137da623ad48fa33f6",
-      "sizeBytes": 102386
+      "description": "Wpisz obie nazwy nuty, np. do i C, albo zaznacz nutę na pięciolinii. Poprawiaj każdą nazwę osobno i ćwicz trudne zadania w dogrywce.",
+      "html": "catalog/apps/lowca-nut/1.1/index.html",
+      "sha256": "ac3b59ff13474011218e68029d434ee681f69533dbdd9d63267c966b6e87c55f",
+      "sizeBytes": 105474
     }
   ]
 }
